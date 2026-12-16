@@ -4,8 +4,8 @@
 
 The numerical and analytical implementations are independent.
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 import numpy as np
 

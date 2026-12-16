@@ -24,6 +24,20 @@ python -m sciforge.generate --count 100 --output data/generated/heat_inverse.jso
 
 Python 3.10+; core demo requires NumPy only. Generated datasets and model checkpoints should not be committed.
 
+For a train/evaluation smoke test, generate two JSONL files with different
+seeds:
+
+```bash
+python -m sciforge.generate --count 100 --seed 42 --output data/generated/train.jsonl
+python -m sciforge.generate --count 20 --seed 43 --output data/generated/eval.jsonl
+```
+
+Each row contains an `id`, a public `task`, and a private
+`reference_conductivity`. Pass only `task` to the solver and reserve the
+reference value for offline evaluation. IDs restart in each file, so use
+the split name together with the row ID in evaluation logs. Distinct
+seeds give a reproducible holdout, not an out-of-distribution benchmark.
+
 ## Research hypothesis
 
 **H1:** GRPO with executable physics-verifiable rewards improves held-out scientific task success over (a) an unadapted baseline, (b) supervised fine-tuning, and (c) GRPO using only final-answer matching.

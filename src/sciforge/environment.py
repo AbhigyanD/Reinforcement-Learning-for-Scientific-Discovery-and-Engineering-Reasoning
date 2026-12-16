@@ -1,6 +1,6 @@
 """Inverse thermal conductivity task and a deterministic verifiable reward."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
