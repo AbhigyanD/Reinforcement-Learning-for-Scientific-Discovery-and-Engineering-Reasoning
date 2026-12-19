@@ -1,8 +1,8 @@
 import pytest
 
 torch = pytest.importorskip("torch")
-from sciforge.generate import generate  # noqa: E402
-from sciforge.scientific_sft import batch, encode, example, prompt, run  # noqa: E402
+from sciforge.generate import generate
+from sciforge.scientific_sft import batch, encode, example, prompt, run
 
 
 def test_prompt_does_not_depend_on_label():

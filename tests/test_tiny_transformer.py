@@ -1,9 +1,11 @@
 """PyTorch tests are skipped without the optional dependency."""
+import math
+
 import pytest
 
 torch = pytest.importorskip("torch")
-from sciforge.tiny_transformer import TinyTransformer, TransformerConfig  # noqa: E402
-from sciforge.train_tiny import train  # noqa: E402
+from sciforge.tiny_transformer import TinyTransformer, TransformerConfig
+from sciforge.train_tiny import train
 
 
 def test_shapes_loss_and_gradient():
@@ -56,4 +58,4 @@ def test_invalid_config_and_targets():
 def test_toy_training_loss_decreases():
     losses = train(steps=25, seed=5, context_length=8, batch_size=8)
     assert losses[-1] < losses[0]
-    assert all(value == value and value > 0 for value in losses)
+    assert all(math.isfinite(value) and value > 0 for value in losses)

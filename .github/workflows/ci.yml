@@ -25,5 +25,12 @@ jobs:
           python-version: "3.11"
       - name: Install
         run: python -m pip install -e ".[dev,torch]"
-      - name: Run PyTorch tests
-        run: pytest -q tests/test_tiny_transformer.py
+      - name: Verify training dependency
+        run: python -c 'import torch; print(torch.__version__)'
+      - name: Lint
+        run: ruff check src tests
+      - name: Run full test suite with PyTorch
+        env:
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: pytest -q -rs
