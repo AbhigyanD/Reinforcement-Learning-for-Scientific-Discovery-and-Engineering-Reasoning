@@ -9,6 +9,7 @@ import json
 import torch
 
 from .benchmark import task_from_prompt
+from .checkpoint import load_policy
 from .environment import evaluate_proposal
 from .generate import generate
 from .scientific_sft import CONTEXT, VOCAB, encode, prompt
@@ -50,13 +51,17 @@ def group_loss(log_probs, rewards):
     return -(log_probs * advantages(rewards.detach())).mean()
 
 
-def run(steps=10, group_size=8, seed=42):
+def run(steps=10, group_size=8, seed=42, checkpoint=None):
     if steps < 1 or group_size < 2:
         raise ValueError("Need positive steps and at least two rollouts per group")
     torch.manual_seed(seed)
     rows = generate(steps, seed)
     model = TinyTransformer(TransformerConfig(len(VOCAB), context_length=CONTEXT,
                                               n_embd=32, n_heads=4, n_layers=1))
+    if checkpoint is not None:
+        model = load_policy(checkpoint, VOCAB)
+        if model.config.context_length < CONTEXT:
+            raise ValueError("Checkpoint context is too short for scientific prompts")
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
     history = []
     for row in rows:
@@ -78,8 +83,9 @@ def main():
     parser.add_argument("--steps", type=int, default=10)
     parser.add_argument("--group-size", type=int, default=8)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--checkpoint", default=None)
     args = parser.parse_args()
-    print(json.dumps(run(args.steps, args.group_size, args.seed), allow_nan=False))
+    print(json.dumps(run(args.steps, args.group_size, args.seed, args.checkpoint), allow_nan=False))
 
 
 if __name__ == "__main__":

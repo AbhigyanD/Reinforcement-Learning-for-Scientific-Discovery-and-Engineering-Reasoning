@@ -5,6 +5,7 @@ import json
 import torch
 
 from .benchmark import task_from_prompt
+from .checkpoint import save_policy
 from .environment import evaluate_proposal
 from .generate import generate
 from .tiny_transformer import TinyTransformer, TransformerConfig
@@ -66,7 +67,7 @@ def predict(model: TinyTransformer, row: dict) -> float:
 
 
 def run(count: int = 128, test_count: int = 32, steps: int = 100,
-        seed: int = 42) -> dict:
+        seed: int = 42, checkpoint=None) -> dict:
     if min(count, test_count, steps) < 1 or seed < 0:
         raise ValueError("Counts and steps must be positive; seed must be nonnegative")
     torch.manual_seed(seed)
@@ -84,6 +85,8 @@ def run(count: int = 128, test_count: int = 32, steps: int = 100,
         loss.backward()
         optimizer.step()
         losses.append(float(loss.detach()))
+    if checkpoint is not None:
+        save_policy(model, checkpoint, VOCAB)
     model.eval()
     scores = []
     for row in test_rows:
@@ -105,8 +108,9 @@ def main() -> None:
     parser.add_argument("--test-count", type=int, default=32)
     parser.add_argument("--steps", type=int, default=100)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--checkpoint", default=None)
     args = parser.parse_args()
-    print(json.dumps(run(args.count, args.test_count, args.steps, args.seed),
+    print(json.dumps(run(args.count, args.test_count, args.steps, args.seed, args.checkpoint),
                      indent=2, allow_nan=False))
 
 
