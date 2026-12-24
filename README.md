@@ -81,7 +81,7 @@ For length (L), conductivity (k>0), uniform volumetric heating (q), and fixed en
 T(x) = T_l + (T_r-T_l)x/L + q*x*(L-x)/(2*k)
 ```
 
-The finite-difference solver computes interior nodes without leaking the analytical answer into its numerical routine. The verifier compares the proposed conductivity against a target probe temperature calculated from a separate reference solve. Inputs outside the valid physical range receive zero reward.
+The finite-difference solver computes interior nodes without leaking the analytical answer into its numerical routine. The verifier compares the proposed conductivity against a target probe temperature calculated from a separate reference solve. Inputs outside the valid physical range receive zero reward. Inverse tasks reject a probe at either fixed-temperature boundary or a zero heat source, because neither case contains information about conductivity. Near-boundary probes or very small nonzero heating can still be poorly conditioned; the default generator uses interior probes and strictly positive heating. Malformed tasks are rejected separately from invalid agent proposals.
 
 **Limitations:** This is a controlled toy inverse problem, not a calibrated engineering design system; it does not solve real-world fluid dynamics, discover physical laws, or currently train an LLM.
 

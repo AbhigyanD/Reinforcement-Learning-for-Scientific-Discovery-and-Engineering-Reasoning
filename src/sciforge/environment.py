@@ -23,13 +23,31 @@ class HeatInverseTask:
     min_conductivity: float = 0.5
     max_conductivity: float = 10.0
 
+    def __post_init__(self) -> None:
+        """Reject malformed or structurally unidentifiable inverse problems."""
+        vals = (self.length, self.heat_source, self.left_temp, self.right_temp,
+                self.probe_fraction, self.observed_temp, self.min_conductivity,
+                self.max_conductivity)
+        if not all(math.isfinite(value) for value in vals):
+            raise ValueError("Task values must be finite")
+        if self.length <= 0:
+            raise ValueError("Rod length must be positive")
+        if not 0 < self.probe_fraction < 1:
+            raise ValueError("Probe fraction must be strictly inside the rod")
+        if self.heat_source == 0:
+            raise ValueError("Nonzero heat source is required to identify conductivity")
+        if not 0 < self.min_conductivity < self.max_conductivity:
+            raise ValueError("Conductivity bounds must be positive and strictly increasing")
+
     @classmethod
     def from_problem(
         cls, problem: HeatProblem, probe_fraction: float = 0.5,
         n_nodes: int = 31,
     ) -> "HeatInverseTask":
-        if not 0.0 <= probe_fraction <= 1.0:
-            raise ValueError("Probe fraction must be in [0, 1]")
+        if not 0.0 < probe_fraction < 1.0:
+            raise ValueError("Probe fraction must be strictly inside the rod")
+        if problem.heat_source == 0:
+            raise ValueError("Nonzero heat source is required to identify conductivity")
         x, temperatures = solve_heat_fd(problem, n_nodes)
         observed = float(np.interp(probe_fraction * problem.length, x, temperatures))
         return cls(problem.length, problem.heat_source, problem.left_temp,
