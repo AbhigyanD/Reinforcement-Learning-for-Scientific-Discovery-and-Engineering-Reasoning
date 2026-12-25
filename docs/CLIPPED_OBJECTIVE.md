@@ -4,4 +4,6 @@ This standalone PyTorch primitive prepares the next GRPO experiment without chan
 
 Run: `pytest -q tests/test_clipped_objective.py`.
 
-Next: store sampled token IDs and old log probabilities, freeze a reference checkpoint, recompute current log probabilities over several optimization epochs, and compare with the existing on-policy baseline on identical untouched cases. This module alone does not implement a complete GRPO trainer or demonstrate performance gains.
+The rollout replay module now stores immutable sampled token IDs and behavior log probabilities, including EOS. It recomputes differentiable token probabilities by teacher forcing, with padding masks and no prompt-token loss. Sampling and replay require evaluation mode to disable dropout; evaluation mode still permits gradients during replay. Tests check sampled/replayed probability agreement and objective integration.
+
+Next: freeze a reference checkpoint, wire the replay and clipped loss into a multi-epoch trainer, and compare against the existing on-policy baseline on identical untouched cases. This module alone does not implement a complete GRPO trainer or demonstrate performance gains.
