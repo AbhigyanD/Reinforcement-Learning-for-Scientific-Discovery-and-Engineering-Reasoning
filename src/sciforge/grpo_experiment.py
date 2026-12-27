@@ -54,8 +54,8 @@ def run_experiment(*, sft_seed=42, rl_seed=44, eval_seed=9002, sft_count=64,
         arms = {}
         for name, epochs in (("onpolicy", None), ("clipped_1epoch", 1), ("clipped_2epoch", 2)):
             candidate = root / f"{name}.pt"
-            common = dict(steps=rl_steps, group_size=group_size, seed=rl_seed,
-                          checkpoint=frozen, output_checkpoint=candidate)
+            common = {"steps": rl_steps, "group_size": group_size, "seed": rl_seed,
+                      "checkpoint": frozen, "output_checkpoint": candidate}
             if epochs is None:
                 history = grpo.run(**common)
                 optimizer_steps = sum(item["nonconstant_rewards"] for item in history)
