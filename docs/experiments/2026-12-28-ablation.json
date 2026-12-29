@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "torch_version": "2.16.0+cpu",
+  "seeds": {
+    "sft_train": 42,
+    "sft_validation": 43,
+    "rl_train": 44,
+    "held_out": 9002
+  },
+  "configuration": {
+    "sft_count": 32,
+    "validation_count": 8,
+    "sft_steps": 40,
+    "rl_steps": 4,
+    "group_size": 4,
+    "eval_count": 16
+  },
+  "sft_validation": {
+    "seed": 42,
+    "train_count": 32,
+    "test_count": 8,
+    "steps": 40,
+    "initial_loss": 2.796647787094116,
+    "final_loss": 1.5608046054840088,
+    "mean_reward": 0.453403023089334,
+    "valid_rate": 0.75,
+    "success_rate": 0.375
+  },
+  "arms": {
+    "onpolicy": {
+      "training": {
+        "groups": 4,
+        "rollouts": 16,
+        "nonconstant_reward_groups": 4,
+        "skipped_groups": 0,
+        "valid_rollouts": 10,
+        "terminated_rollouts": 16,
+        "optimizer_steps": 4
+      },
+      "evaluation": {
+        "eval_seed": 9002,
+        "count": 16,
+        "decode": {
+          "method": "greedy",
+          "max_tokens": 12
+        },
+        "probe_tolerance": 0.05,
+        "frozen": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "success_rate": 0.375,
+          "mean_reward": 0.6275825773104057,
+          "mean_probe_error_valid": 0.3354021254076394,
+          "mean_conductivity_error_valid": 2.7863754097668587
+        },
+        "candidate": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "success_rate": 0.375,
+          "mean_reward": 0.6270516367697798,
+          "mean_probe_error_valid": 0.3358675635410054,
+          "mean_conductivity_error_valid": 2.7946220764335252
+        },
+        "paired_candidate_minus_frozen": {
+          "mean_reward_delta": -0.000530940540625871,
+          "new_successes": 0,
+          "lost_successes": 0,
+          "jointly_valid_count": 15,
+          "mean_conductivity_error_delta_jointly_valid": 0.00824666666666666
+        }
+      }
+    },
+    "clipped_1epoch": {
+      "training": {
+        "groups": 4,
+        "rollouts": 16,
+        "nonconstant_reward_groups": 4,
+        "skipped_groups": 0,
+        "valid_rollouts": 10,
+        "terminated_rollouts": 16,
+        "optimizer_steps": 4
+      },
+      "evaluation": {
+        "eval_seed": 9002,
+        "count": 16,
+        "decode": {
+          "method": "greedy",
+          "max_tokens": 12
+        },
+        "probe_tolerance": 0.05,
+        "frozen": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "success_rate": 0.375,
+          "mean_reward": 0.6275825773104057,
+          "mean_probe_error_valid": 0.3354021254076394,
+          "mean_conductivity_error_valid": 2.7863754097668587
+        },
+        "candidate": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "success_rate": 0.375,
+          "mean_reward": 0.6270516367697798,
+          "mean_probe_error_valid": 0.3358675635410054,
+          "mean_conductivity_error_valid": 2.7946220764335252
+        },
+        "paired_candidate_minus_frozen": {
+          "mean_reward_delta": -0.000530940540625871,
+          "new_successes": 0,
+          "lost_successes": 0,
+          "jointly_valid_count": 15,
+          "mean_conductivity_error_delta_jointly_valid": 0.00824666666666666
+        }
+      }
+    },
+    "clipped_2epoch": {
+      "training": {
+        "groups": 4,
+        "rollouts": 16,
+        "nonconstant_reward_groups": 4,
+        "skipped_groups": 0,
+        "valid_rollouts": 13,
+        "terminated_rollouts": 16,
+        "optimizer_steps": 8
+      },
+      "evaluation": {
+        "eval_seed": 9002,
+        "count": 16,
+        "decode": {
+          "method": "greedy",
+          "max_tokens": 12
+        },
+        "probe_tolerance": 0.05,
+        "frozen": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "success_rate": 0.375,
+          "mean_reward": 0.6275825773104057,
+          "mean_probe_error_valid": 0.3354021254076394,
+          "mean_conductivity_error_valid": 2.7863754097668587
+        },
+        "candidate": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "success_rate": 0.375,
+          "mean_reward": 0.6264701119903459,
+          "mean_probe_error_valid": 0.33589350584304495,
+          "mean_conductivity_error_valid": 2.7985154097668588
+        },
+        "paired_candidate_minus_frozen": {
+          "mean_reward_delta": -0.0011124653200597669,
+          "new_successes": 0,
+          "lost_successes": 0,
+          "jointly_valid_count": 15,
+          "mean_conductivity_error_delta_jointly_valid": 0.012140000000000128
+        }
+      }
+    }
+  },
+  "matched_actual_rollouts": true,
+  "matched_actual_optimizer_steps": false
+}

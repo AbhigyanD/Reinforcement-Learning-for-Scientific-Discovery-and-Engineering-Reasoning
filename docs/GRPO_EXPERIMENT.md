@@ -24,3 +24,7 @@ with matched actual optimizer updates and repeated independent seeds is still
 needed. The prior pilot's seed 9001 is exploratory; do not reuse that set as a
 final test after seeing its scores. Reserve a new evaluation seed before any
 final comparison.
+
+## Exploratory run
+
+See the [December 28 CPU ablation](experiments/2026-12-28-ablation.md) and its [raw report](experiments/2026-12-28-ablation.json). It is a reproducible negative result, not a performance claim.
