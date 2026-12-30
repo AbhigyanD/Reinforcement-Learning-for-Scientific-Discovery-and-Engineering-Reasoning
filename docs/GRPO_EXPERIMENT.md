@@ -28,3 +28,7 @@ final comparison.
 ## Exploratory run
 
 See the [December 28 CPU ablation](experiments/2026-12-28-ablation.md) and its [raw report](experiments/2026-12-28-ablation.json). It is a reproducible negative result, not a performance claim.
+
+The [December 29 probe-tolerance diagnostic](experiments/2026-12-29-probe-diagnostics.md)
+shows why a passing temperature error need not imply accurate conductivity.
+Keep the original metric for comparability; report parameter error separately.

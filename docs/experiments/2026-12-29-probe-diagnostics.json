@@ -1,0 +1,20 @@
+{
+  "count": 1000,
+  "development_seed": 20261229,
+  "input_precision": "full-precision generated prompts (not rounded model text)",
+  "probe_tolerance": 0.05,
+  "verifier_nodes": 31,
+  "passing_interval": {
+    "median_width": 1.3667353743267716,
+    "p90_width": 4.638759190819247,
+    "fraction_width_at_least_2": 0.35
+  },
+  "fixed_guess": {
+    "conductivity": 5.0,
+    "probe_success_count": 217,
+    "probe_success_rate": 0.217,
+    "mean_conductivity_error": 2.3350518811277112,
+    "passing_count_relative_error_over_10_percent": 119,
+    "median_relative_error_among_passes": 0.11625342686188149
+  }
+}
