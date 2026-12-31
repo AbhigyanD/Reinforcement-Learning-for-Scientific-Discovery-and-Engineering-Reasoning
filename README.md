@@ -51,7 +51,7 @@ Plan: frozen train/validation/test splits, at least three seeds per training met
 - [x] Finite-difference physics solver and analytical cross-check
 - [x] Numerical inverse-design environment and reward verifier
 - [x] Dataset generator, command-line demo, unit tests and CI
-- [ ] Train a tiny GPT-style transformer in PyTorch for learning fundamentals
+- [x] Train a tiny GPT-style transformer in PyTorch for learning fundamentals
 - [ ] Establish reproducible SFT baseline using an open-weight language model
 - [ ] Introduce structured tool-use trajectories and sandboxed simulator calls
 - [ ] Run GRPO/PPO with matched compute and clear reward ablations
@@ -59,6 +59,8 @@ Plan: frozen train/validation/test splits, at least three seeds per training met
 - [ ] Add heat-equation transient and structural/mechanical tasks
 - [ ] Multi-step scientific problem-solving evaluations, uncertainty and safety analysis
 - [ ] Publish a reproducible research report including failures and limitations
+
+Current development evidence: [three-seed matched-budget CPU experiment](docs/experiments/2026-12-31-matched-suite.md). No demonstrated recovery uplift; the deterministic analytical baseline remains stronger.
 
 See [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) and [docs/LEARNING_PATH.md](docs/LEARNING_PATH.md).
 

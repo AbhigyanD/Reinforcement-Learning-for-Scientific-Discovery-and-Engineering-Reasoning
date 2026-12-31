@@ -1,0 +1,32 @@
+{
+  "count": 16,
+  "seed": 20261231,
+  "probe_tolerance": 0.05,
+  "relative_conductivity_tolerance": 0.1,
+  "methods": {
+    "midpoint": {
+      "mean_reward": 0.6774735735999703,
+      "mean_probe_error": 0.3282496122406424,
+      "success_rate": 0.3125,
+      "mean_conductivity_error": 1.8634113890541062,
+      "conductivity_recovery_rate": 0.125,
+      "mean_relative_conductivity_error": 0.7164014109463781
+    },
+    "random": {
+      "mean_reward": 0.5477849349080294,
+      "mean_probe_error": 0.6074216986488594,
+      "success_rate": 0.3125,
+      "mean_conductivity_error": 2.51380831034684,
+      "conductivity_recovery_rate": 0.25,
+      "mean_relative_conductivity_error": 0.7608662946095239
+    },
+    "analytical": {
+      "mean_reward": 0.9999999999999285,
+      "mean_probe_error": 3.574918139293004e-14,
+      "success_rate": 1.0,
+      "mean_conductivity_error": 3.4937330806172895e-13,
+      "conductivity_recovery_rate": 1.0,
+      "mean_relative_conductivity_error": 5.648307534108348e-14
+    }
+  }
+}

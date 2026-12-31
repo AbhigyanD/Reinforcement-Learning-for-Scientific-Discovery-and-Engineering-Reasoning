@@ -42,3 +42,13 @@ and relative conductivity error. Invalid outputs fail both rates. Use
 The standalone comparator also accepts `--relative-tolerance` to change
 the recovery threshold; compare reports only at the same thresholds.
 See the [December 30 smoke run](experiments/2026-12-30-recovery-metrics.md).
+
+## Repeated training and matched-update development protocol
+
+See [the December 31 three-seed report](experiments/2026-12-31-matched-suite.md)
+for the actual CPU results, baseline comparison, exact command, case exports,
+and scope limitations. `sciforge.multiseed` enforces disjoint training seeds
+with one shared evaluation split, and `sciforge.paired_analysis` independently
+audits each report. The `--match-optimizer-updates` flag caps clipped updates
+at the on-policy arm's actual budget; inspect the budget audit, since a cap
+alone cannot guarantee every arm reaches it.
