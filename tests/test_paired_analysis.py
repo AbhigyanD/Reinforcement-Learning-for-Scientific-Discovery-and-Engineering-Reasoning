@@ -30,3 +30,17 @@ def test_matched_cases(evaluation):
         pa.matched_cases(broken)
     with pytest.raises(ValueError, match="Complete"):
         pa.matched_cases({"count": 16})
+
+
+def test_validate_case_metrics(evaluation):
+    assert pa.validate_case_metrics(evaluation)
+    changed = copy.deepcopy(evaluation)
+    row = next(c["frozen"] for c in changed["cases"] if c["frozen"]["valid"])
+    row["conductivity_recovered"] = not row["conductivity_recovered"]
+    with pytest.raises(ValueError, match="pass flag"):
+        pa.validate_case_metrics(changed)
+    changed = copy.deepcopy(evaluation)
+    row = next(c["frozen"] for c in changed["cases"] if not c["frozen"]["valid"])
+    row["conductivity_error"] = 0
+    with pytest.raises(ValueError, match="Invalid answer"):
+        pa.validate_case_metrics(changed)

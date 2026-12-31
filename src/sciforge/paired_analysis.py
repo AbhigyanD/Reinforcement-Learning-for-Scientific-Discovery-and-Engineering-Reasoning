@@ -21,3 +21,39 @@ def matched_cases(evaluation: dict) -> list[dict]:
         if not math.isfinite(reference) or reference <= 0 or after["reference_conductivity"] != reference:
             raise ValueError("Mismatched or invalid reference conductivity")
     return cases
+
+
+def validate_case_metrics(evaluation: dict) -> list[dict]:
+    """Cross-check recorded flags and errors; invalid answers cannot count as passes."""
+    cases = matched_cases(evaluation)
+    probe = evaluation["probe_tolerance"]
+    relative = evaluation["relative_conductivity_tolerance"]
+    if not all(math.isfinite(x) and x > 0 for x in (probe, relative)):
+        raise ValueError("Both error thresholds must be finite and positive")
+    for pair in cases:
+        for row in (pair["frozen"], pair["candidate"]):
+            flags = ("valid", "success", "conductivity_recovered", "terminated")
+            if any(type(row[k]) is not bool for k in flags):
+                raise ValueError("Case flags must be boolean")
+            errors = ("probe_error", "conductivity_error", "relative_conductivity_error")
+            if not row["valid"]:
+                if (row["success"] or row["conductivity_recovered"] or row["reward"] != 0
+                        or any(row[k] is not None for k in (*errors, "prediction"))):
+                    raise ValueError("Invalid answer has non-null errors or a passing flag")
+                continue
+            if not row["terminated"] or any(not math.isfinite(row[k]) or row[k] < 0 for k in errors):
+                raise ValueError("Valid answer has invalid error or termination")
+            if not math.isfinite(row["prediction"]) or row["prediction"] <= 0:
+                raise ValueError("Valid answer has invalid prediction")
+            error = abs(row["prediction"] - row["reference_conductivity"])
+            if not math.isclose(error, row["conductivity_error"], abs_tol=1e-12):
+                raise ValueError("Absolute conductivity error mismatch")
+            if not math.isclose(error / row["reference_conductivity"],
+                                row["relative_conductivity_error"], abs_tol=1e-12):
+                raise ValueError("Relative conductivity error mismatch")
+            if (row["success"] != (row["probe_error"] <= probe)
+                    or row["conductivity_recovered"] != (row["relative_conductivity_error"] <= relative)):
+                raise ValueError("Case pass flag contradicts threshold")
+            if not math.isclose(row["reward"], math.exp(-row["probe_error"] / 0.5), abs_tol=1e-12):
+                raise ValueError("Reward inconsistent with probe error")
+    return cases
