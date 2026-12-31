@@ -33,7 +33,7 @@ def summarize_training(history, group_size, optimizer_steps):
 
 def run_experiment(*, sft_seed=42, rl_seed=44, eval_seed=9002, sft_count=64,
                    validation_count=16, sft_steps=80, rl_steps=8, group_size=8,
-                   eval_count=32, include_cases=False):
+                   eval_count=32, include_cases=False, match_optimizer_updates=False):
     """Compare the frozen SFT model and three continuations on identical cases.
 
     The on-policy baseline and one-epoch clipped arm are different objectives.
@@ -52,6 +52,7 @@ def run_experiment(*, sft_seed=42, rl_seed=44, eval_seed=9002, sft_count=64,
             seed=sft_seed, checkpoint=frozen,
         )
         arms = {}
+        optimizer_cap = None
         for name, epochs in (("onpolicy", None), ("clipped_1epoch", 1), ("clipped_2epoch", 2)):
             candidate = root / f"{name}.pt"
             common = {"steps": rl_steps, "group_size": group_size, "seed": rl_seed,
@@ -59,8 +60,10 @@ def run_experiment(*, sft_seed=42, rl_seed=44, eval_seed=9002, sft_count=64,
             if epochs is None:
                 history = grpo.run(**common)
                 optimizer_steps = sum(item["nonconstant_rewards"] for item in history)
+                if match_optimizer_updates:
+                    optimizer_cap = optimizer_steps
             else:
-                result = clipped_grpo.run(**common, epochs=epochs)
+                result = clipped_grpo.run(**common, epochs=epochs, max_optimizer_steps=optimizer_cap)
                 history = result["history"]
                 optimizer_steps = result["optimizer_steps"]
             arms[name] = {
@@ -77,9 +80,11 @@ def run_experiment(*, sft_seed=42, rl_seed=44, eval_seed=9002, sft_count=64,
         "configuration": {"sft_count": sft_count, "validation_count": validation_count,
                           "sft_steps": sft_steps, "rl_steps": rl_steps,
                           "group_size": group_size, "eval_count": eval_count,
-                          "include_cases": include_cases},
+                          "include_cases": include_cases,
+                          "match_optimizer_updates": match_optimizer_updates},
         "sft_validation": sft_metrics,
         "arms": arms,
+        "requested_clipped_optimizer_cap": optimizer_cap,
         "matched_actual_rollouts": len({budget["rollouts"] for budget in budgets}) == 1,
         "matched_actual_optimizer_steps": (
             len({budget["optimizer_steps"] for budget in budgets}) == 1
@@ -94,6 +99,7 @@ def main():
                           ("rl_steps", 8), ("group_size", 8), ("eval_count", 32)):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=default)
     parser.add_argument("--include-cases", action="store_true")
+    parser.add_argument("--match-optimizer-updates", action="store_true")
     print(json.dumps(run_experiment(**vars(parser.parse_args())), indent=2, allow_nan=False))
 
 

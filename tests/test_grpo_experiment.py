@@ -46,3 +46,14 @@ def test_matched_experiment_smoke():
         assert training["optimizer_steps"] == multiplier * training["nonconstant_reward_groups"]
     actual_updates = {arm["training"]["optimizer_steps"] for arm in report["arms"].values()}
     assert report["matched_actual_optimizer_steps"] == (len(actual_updates) == 1)
+
+
+def test_matched_optimizer_cap_smoke():
+    report = run_experiment(sft_count=2, validation_count=1, sft_steps=1,
+                            rl_steps=2, group_size=2, eval_count=2, match_optimizer_updates=True)
+    cap = report["arms"]["onpolicy"]["training"]["optimizer_steps"]
+    assert report["requested_clipped_optimizer_cap"] == cap
+    assert report["matched_actual_rollouts"]
+    for arm in report["arms"].values():
+        assert arm["training"]["optimizer_steps"] <= cap
+    json.dumps(report, allow_nan=False)
