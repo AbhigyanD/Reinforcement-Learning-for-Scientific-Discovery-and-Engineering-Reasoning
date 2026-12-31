@@ -1,6 +1,7 @@
 """Auditable paired evaluation analysis, independent of model-training dependencies."""
 
 import math
+from itertools import pairwise
 from statistics import mean
 
 import numpy as np
@@ -168,3 +169,22 @@ def error_analysis(cases: list[dict], field: str, **bootstrap_settings) -> dict:
     values = [c["candidate"][field] - c["frozen"][field] for c in selected]
     return {"total_count": len(cases), "included_count": len(values),
             "case_bootstrap": bootstrap_mean(values, **bootstrap_settings) if values else None}
+
+
+def stratify_conductivity(cases: list[dict], cutoffs=(2.0, 5.0, 8.0)) -> list[dict]:
+    """Stratify recovery counts by reference conductivity without pooling sparse bins."""
+    if any(not math.isfinite(x) or x <= 0 for x in cutoffs) or any(
+        a >= b for a, b in pairwise(cutoffs)
+    ):
+        raise ValueError("Cutoffs must be finite positive and increasing")
+    bins = [[] for _ in range(len(cutoffs) + 1)]
+    for case in cases:
+        reference = case["frozen"]["reference_conductivity"]
+        index = sum(reference >= boundary for boundary in cutoffs)
+        bins[index].append(case)
+    bounds = [None, *cutoffs, None]
+    return [{"lower_inclusive": bounds[i], "upper_exclusive": bounds[i + 1],
+             "count": len(group),
+             "probe": paired_contingency(group, "success") if group else None,
+             "recovery": paired_contingency(group, "conductivity_recovered") if group else None}
+            for i, group in enumerate(bins)]

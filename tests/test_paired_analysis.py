@@ -107,3 +107,13 @@ def test_error_analysis(evaluation):
     )
     failed = [{"frozen": {"valid": False}, "candidate": {"valid": False}}]
     assert pa.error_analysis(failed, "probe_error")["case_bootstrap"] is None
+
+
+def test_conductivity_strata(evaluation):
+    groups = pa.stratify_conductivity(pa.audit_summary(evaluation))
+    assert len(groups) == 4
+    assert sum(group["count"] for group in groups) == 16
+    assert groups[1]["lower_inclusive"] == 2
+    assert groups[1]["upper_exclusive"] == 5
+    with pytest.raises(ValueError):
+        pa.stratify_conductivity([], (5, 2))
