@@ -1,4 +1,5 @@
 """Repeated-training experimental protocol with one shared untouched evaluation split."""
+from statistics import mean, stdev
 
 
 def seed_plan(start_seed: int, repetitions: int, eval_seed: int) -> list[dict]:
@@ -21,3 +22,40 @@ def run_suite(*, start_seed: int, repetitions: int, eval_seed: int, **configurat
     reports = [run_experiment(**plan, **configuration) for plan in plans]
     return {"suite_version": 1, "seed_plan": plans, "reports": reports,
             "shared_eval_seed": eval_seed}
+
+
+def summarize_suite(suite: dict) -> dict:
+    """Treat training replicates, not pooled case rows, as units of variation."""
+    reports = suite["reports"]
+    if not reports:
+        raise ValueError("No replicate reports")
+    names = set(reports[0]["arms"])
+    if not names:
+        raise ValueError("No experiment arms")
+    config = reports[0]["configuration"]
+    fingerprint = reports[0]["arms"][min(names)]["evaluation"]["dataset_sha256"]
+    seen = set()
+    for report in reports:
+        seeds = tuple(report["seeds"][k] for k in ("sft_train", "sft_validation", "rl_train"))
+        if len(set(seeds)) != 3 or seen.intersection(seeds) or suite["shared_eval_seed"] in seeds:
+            raise ValueError("Replicate training seed overlap")
+        seen.update(seeds)
+        if set(report["arms"]) != names or report["configuration"] != config:
+            raise ValueError("Replicate configuration mismatch")
+        for arm in report["arms"].values():
+            evaluation = arm["evaluation"]
+            if (evaluation["eval_seed"] != suite["shared_eval_seed"]
+                    or evaluation["dataset_sha256"] != fingerprint):
+                raise ValueError("Replicates must share evaluation cases")
+    output = {}
+    for arm in sorted(names):
+        output[arm] = {}
+        for metric in ("success_rate", "conductivity_recovery_rate", "mean_reward"):
+            values = [report["arms"][arm]["evaluation"]["candidate"][metric]
+                      - report["arms"][arm]["evaluation"]["frozen"][metric] for report in reports]
+            output[arm][metric] = {"replicate_deltas": values, "mean_delta": mean(values),
+                                   "sample_sd": stdev(values) if len(values) > 1 else None,
+                                   "min_delta": min(values), "max_delta": max(values)}
+    return {"replicate_count": len(reports), "dataset_sha256": fingerprint,
+            "variation_unit": "training replicate conditional on shared evaluation split",
+            "arms": output}

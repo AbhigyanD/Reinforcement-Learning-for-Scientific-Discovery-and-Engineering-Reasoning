@@ -25,3 +25,26 @@ def test_suite_smoke():
     a = first["arms"]["onpolicy"]["evaluation"]
     b = second["arms"]["onpolicy"]["evaluation"]
     assert a["dataset_sha256"] == b["dataset_sha256"]
+
+
+def test_replicate_summary_no_pseudoreplication():
+    reports = []
+    for i, delta in enumerate((0.1, -0.1)):
+        reports.append({
+            "seeds": {"sft_train": 3*i, "sft_validation": 3*i+1, "rl_train": 3*i+2},
+            "configuration": {"eval_count": 10},
+            "arms": {"test": {"evaluation": {
+                "eval_seed": 99, "dataset_sha256": "hash",
+                "frozen": {k: 0.5 for k in ("success_rate", "conductivity_recovery_rate", "mean_reward")},
+                "candidate": {k: 0.5+delta for k in ("success_rate", "conductivity_recovery_rate", "mean_reward")},
+            }}},
+        })
+    suite = {"reports": reports, "shared_eval_seed": 99}
+    summary = ms.summarize_suite(suite)
+    assert summary["replicate_count"] == 2
+    metric = summary["arms"]["test"]["conductivity_recovery_rate"]
+    assert metric["mean_delta"] == pytest.approx(0)
+    assert metric["sample_sd"] == pytest.approx(0.141421356)
+    reports[1]["seeds"]["rl_train"] = reports[0]["seeds"]["rl_train"]
+    with pytest.raises(ValueError, match="overlap"):
+        ms.summarize_suite(suite)
