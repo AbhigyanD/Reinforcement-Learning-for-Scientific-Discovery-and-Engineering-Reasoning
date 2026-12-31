@@ -1,0 +1,32 @@
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from sciforge import paired_analysis as pa
+
+
+@pytest.fixture
+def run_report():
+    path = Path(__file__).resolve().parents[1] / "docs/experiments/2026-12-30-recovery-metrics.json"
+    return json.loads(path.read_text())
+
+
+@pytest.fixture
+def evaluation(run_report):
+    return run_report["arms"]["onpolicy"]["evaluation"]
+
+
+def test_matched_cases(evaluation):
+    assert len(pa.matched_cases(evaluation)) == evaluation["count"]
+    broken = copy.deepcopy(evaluation)
+    broken["cases"][1] = broken["cases"][0]
+    with pytest.raises(ValueError, match="unique"):
+        pa.matched_cases(broken)
+    broken = copy.deepcopy(evaluation)
+    broken["cases"][0]["candidate"]["id"] = 99
+    with pytest.raises(ValueError, match="mismatch"):
+        pa.matched_cases(broken)
+    with pytest.raises(ValueError, match="Complete"):
+        pa.matched_cases({"count": 16})
