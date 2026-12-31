@@ -32,3 +32,13 @@ See the [December 28 CPU ablation](experiments/2026-12-28-ablation.md) and its [
 The [December 29 probe-tolerance diagnostic](experiments/2026-12-29-probe-diagnostics.md)
 shows why a passing temperature error need not imply accurate conductivity.
 Keep the original metric for comparability; report parameter error separately.
+
+## Separate recovery metric and matched cases (schema version 2)
+
+Reports preserve the legacy probe success rate and now include conductivity
+recovery rate (relative error <= 10%), valid counts, paired recovery changes,
+and relative conductivity error. Invalid outputs fail both rates. Use
+`--include-cases` to export matched rows for subsequent paired analysis.
+The standalone comparator also accepts `--relative-tolerance` to change
+the recovery threshold; compare reports only at the same thresholds.
+See the [December 30 smoke run](experiments/2026-12-30-recovery-metrics.md).

@@ -26,18 +26,20 @@ def test_budget_summary_counts_skipped_groups():
 
 def test_matched_experiment_smoke():
     report = run_experiment(sft_count=2, validation_count=1, sft_steps=1,
-                            rl_steps=1, group_size=2, eval_count=2)
+                            rl_steps=1, group_size=2, eval_count=2, include_cases=True)
     json.dumps(report, allow_nan=False)
     assert report["seeds"] == {
         "sft_train": 42, "sft_validation": 43, "rl_train": 44, "held_out": 9002,
     }
     assert set(report["arms"]) == {"onpolicy", "clipped_1epoch", "clipped_2epoch"}
+    assert report["schema_version"] == 2
     assert report["matched_actual_rollouts"]
     frozen_metrics = [arm["evaluation"]["frozen"] for arm in report["arms"].values()]
     assert frozen_metrics[0] == frozen_metrics[1] == frozen_metrics[2]
     for name, arm in report["arms"].items():
         assert arm["evaluation"]["eval_seed"] == 9002
         assert arm["evaluation"]["count"] == 2
+        assert [case["id"] for case in arm["evaluation"]["cases"]] == [0, 1]
         training = arm["training"]
         assert training["rollouts"] == 2
         multiplier = 2 if name == "clipped_2epoch" else 1

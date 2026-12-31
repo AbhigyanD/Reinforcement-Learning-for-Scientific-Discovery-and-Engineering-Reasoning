@@ -33,7 +33,7 @@ def summarize_training(history, group_size, optimizer_steps):
 
 def run_experiment(*, sft_seed=42, rl_seed=44, eval_seed=9002, sft_count=64,
                    validation_count=16, sft_steps=80, rl_steps=8, group_size=8,
-                   eval_count=32):
+                   eval_count=32, include_cases=False):
     """Compare the frozen SFT model and three continuations on identical cases.
 
     The on-policy baseline and one-epoch clipped arm are different objectives.
@@ -65,17 +65,19 @@ def run_experiment(*, sft_seed=42, rl_seed=44, eval_seed=9002, sft_count=64,
                 optimizer_steps = result["optimizer_steps"]
             arms[name] = {
                 "training": summarize_training(history, group_size, optimizer_steps),
-                "evaluation": compare(frozen, candidate, eval_seed=eval_seed, count=eval_count),
+                "evaluation": compare(frozen, candidate, eval_seed=eval_seed, count=eval_count,
+                                      include_cases=include_cases),
             }
     budgets = [arm["training"] for arm in arms.values()]
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "torch_version": str(torch.__version__),
         "seeds": {"sft_train": sft_seed, "sft_validation": sft_seed + 1,
                   "rl_train": rl_seed, "held_out": eval_seed},
         "configuration": {"sft_count": sft_count, "validation_count": validation_count,
                           "sft_steps": sft_steps, "rl_steps": rl_steps,
-                          "group_size": group_size, "eval_count": eval_count},
+                          "group_size": group_size, "eval_count": eval_count,
+                          "include_cases": include_cases},
         "sft_validation": sft_metrics,
         "arms": arms,
         "matched_actual_rollouts": len({budget["rollouts"] for budget in budgets}) == 1,
@@ -91,6 +93,7 @@ def main():
                           ("sft_count", 64), ("validation_count", 16), ("sft_steps", 80),
                           ("rl_steps", 8), ("group_size", 8), ("eval_count", 32)):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=default)
+    parser.add_argument("--include-cases", action="store_true")
     print(json.dumps(run_experiment(**vars(parser.parse_args())), indent=2, allow_nan=False))
 
 

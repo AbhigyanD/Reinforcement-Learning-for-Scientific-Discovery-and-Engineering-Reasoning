@@ -1,0 +1,1591 @@
+{
+  "schema_version": 2,
+  "torch_version": "2.16.0+cpu",
+  "seeds": {
+    "sft_train": 42,
+    "sft_validation": 43,
+    "rl_train": 44,
+    "held_out": 20261230
+  },
+  "configuration": {
+    "sft_count": 32,
+    "validation_count": 8,
+    "sft_steps": 40,
+    "rl_steps": 4,
+    "group_size": 4,
+    "eval_count": 16,
+    "include_cases": true
+  },
+  "sft_validation": {
+    "seed": 42,
+    "train_count": 32,
+    "test_count": 8,
+    "steps": 40,
+    "initial_loss": 2.796647787094116,
+    "final_loss": 1.5608044862747192,
+    "mean_reward": 0.453403023089334,
+    "valid_rate": 0.75,
+    "success_rate": 0.375
+  },
+  "arms": {
+    "onpolicy": {
+      "training": {
+        "groups": 4,
+        "rollouts": 16,
+        "nonconstant_reward_groups": 4,
+        "skipped_groups": 0,
+        "valid_rollouts": 10,
+        "terminated_rollouts": 16,
+        "optimizer_steps": 4
+      },
+      "evaluation": {
+        "eval_seed": 20261230,
+        "count": 16,
+        "decode": {
+          "method": "greedy",
+          "max_tokens": 12
+        },
+        "probe_tolerance": 0.05,
+        "relative_conductivity_tolerance": 0.1,
+        "frozen": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "valid_count": 15,
+          "success_rate": 0.125,
+          "conductivity_recovery_rate": 0.125,
+          "mean_reward": 0.6555899120407372,
+          "mean_probe_error_valid": 0.20466605289047096,
+          "mean_conductivity_error_valid": 2.961595217153624,
+          "mean_relative_conductivity_error_valid": 0.8626270253195513
+        },
+        "candidate": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "valid_count": 15,
+          "success_rate": 0.125,
+          "conductivity_recovery_rate": 0.125,
+          "mean_reward": 0.6547780830904416,
+          "mean_probe_error_valid": 0.20542482395715816,
+          "mean_conductivity_error_valid": 2.978928550486957,
+          "mean_relative_conductivity_error_valid": 0.8666524796286638
+        },
+        "paired_candidate_minus_frozen": {
+          "mean_reward_delta": -0.0008118289502955997,
+          "new_successes": 0,
+          "lost_successes": 0,
+          "new_conductivity_recoveries": 0,
+          "lost_conductivity_recoveries": 0,
+          "jointly_valid_count": 15,
+          "mean_conductivity_error_delta_jointly_valid": 0.01733333333333332,
+          "mean_relative_conductivity_error_delta_jointly_valid": 0.004025454309112538
+        },
+        "cases": [
+          {
+            "id": 0,
+            "frozen": {
+              "id": 0,
+              "reference_conductivity": 9.044117830431963,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8880461460051956,
+              "probe_error": 0.05936578555904859,
+              "conductivity_error": 1.2461178304319631,
+              "relative_conductivity_error": 0.1377821313029539
+            },
+            "candidate": {
+              "id": 0,
+              "reference_conductivity": 9.044117830431963,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8880461460051956,
+              "probe_error": 0.05936578555904859,
+              "conductivity_error": 1.2461178304319631,
+              "relative_conductivity_error": 0.1377821313029539
+            }
+          },
+          {
+            "id": 1,
+            "frozen": {
+              "id": 1,
+              "reference_conductivity": 1.8602007325436558,
+              "prediction": 8.3733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5126265600085957,
+              "probe_error": 0.33410382604878563,
+              "conductivity_error": 6.513099267456345,
+              "relative_conductivity_error": 3.501288411251334
+            },
+            "candidate": {
+              "id": 1,
+              "reference_conductivity": 1.8602007325436558,
+              "prediction": 8.3334,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5130951939785565,
+              "probe_error": 0.33364694385754134,
+              "conductivity_error": 6.473199267456343,
+              "relative_conductivity_error": 3.479839113171851
+            }
+          },
+          {
+            "id": 2,
+            "frozen": {
+              "id": 2,
+              "reference_conductivity": 8.933725213745609,
+              "prediction": 8.3733,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9473711225497364,
+              "probe_error": 0.02703218484703207,
+              "conductivity_error": 0.5604252137456083,
+              "relative_conductivity_error": 0.06273141386566566
+            },
+            "candidate": {
+              "id": 2,
+              "reference_conductivity": 8.933725213745609,
+              "prediction": 8.3334,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9434698962908429,
+              "probe_error": 0.02909541055227649,
+              "conductivity_error": 0.6003252137456094,
+              "relative_conductivity_error": 0.06719763585541416
+            }
+          },
+          {
+            "id": 3,
+            "frozen": {
+              "id": 3,
+              "reference_conductivity": 5.5178363956541565,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7067120247989833,
+              "probe_error": 0.17356600800386346,
+              "conductivity_error": 2.861963604345843,
+              "relative_conductivity_error": 0.5186749658978514
+            },
+            "candidate": {
+              "id": 3,
+              "reference_conductivity": 5.5178363956541565,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7067120247989833,
+              "probe_error": 0.17356600800386346,
+              "conductivity_error": 2.861963604345843,
+              "relative_conductivity_error": 0.5186749658978514
+            }
+          },
+          {
+            "id": 4,
+            "frozen": {
+              "id": 4,
+              "reference_conductivity": 5.741659559996694,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7323990754681754,
+              "probe_error": 0.15571486425719883,
+              "conductivity_error": 2.0563404400033063,
+              "relative_conductivity_error": 0.35814391614756247
+            },
+            "candidate": {
+              "id": 4,
+              "reference_conductivity": 5.741659559996694,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7323990754681754,
+              "probe_error": 0.15571486425719883,
+              "conductivity_error": 2.0563404400033063,
+              "relative_conductivity_error": 0.35814391614756247
+            }
+          },
+          {
+            "id": 5,
+            "frozen": {
+              "id": 5,
+              "reference_conductivity": 7.887496370062236,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9971843228355222,
+              "probe_error": 0.001409824320052877,
+              "conductivity_error": 0.4923036299377639,
+              "relative_conductivity_error": 0.062415702884675864
+            },
+            "candidate": {
+              "id": 5,
+              "reference_conductivity": 7.887496370062236,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9971843228355222,
+              "probe_error": 0.001409824320052877,
+              "conductivity_error": 0.4923036299377639,
+              "relative_conductivity_error": 0.062415702884675864
+            }
+          },
+          {
+            "id": 6,
+            "frozen": {
+              "id": 6,
+              "reference_conductivity": 2.8532117439846814,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.24409198666063925,
+              "probe_error": 0.7051050651113471,
+              "conductivity_error": 4.879788256015319,
+              "relative_conductivity_error": 1.7102790447653218
+            },
+            "candidate": {
+              "id": 6,
+              "reference_conductivity": 2.8532117439846814,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.24242009202975506,
+              "probe_error": 0.70854157015523,
+              "conductivity_error": 4.944788256015318,
+              "relative_conductivity_error": 1.7330603893805738
+            }
+          },
+          {
+            "id": 7,
+            "frozen": {
+              "id": 7,
+              "reference_conductivity": 4.619003781676025,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8090043928605829,
+              "probe_error": 0.10597546597501406,
+              "conductivity_error": 3.1789962183239746,
+              "relative_conductivity_error": 0.6882428265019653
+            },
+            "candidate": {
+              "id": 7,
+              "reference_conductivity": 4.619003781676025,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8090043928605829,
+              "probe_error": 0.10597546597501406,
+              "conductivity_error": 3.1789962183239746,
+              "relative_conductivity_error": 0.6882428265019653
+            }
+          },
+          {
+            "id": 8,
+            "frozen": {
+              "id": 8,
+              "reference_conductivity": 4.125753778595596,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5728124505169168,
+              "probe_error": 0.2785984636671479,
+              "conductivity_error": 3.6722462214044036,
+              "relative_conductivity_error": 0.8900788603663192
+            },
+            "candidate": {
+              "id": 8,
+              "reference_conductivity": 4.125753778595596,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5728124505169168,
+              "probe_error": 0.2785984636671479,
+              "conductivity_error": 3.6722462214044036,
+              "relative_conductivity_error": 0.8900788603663192
+            }
+          },
+          {
+            "id": 9,
+            "frozen": {
+              "id": 9,
+              "reference_conductivity": 5.642953872714358,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7789944700969471,
+              "probe_error": 0.12487566592840338,
+              "conductivity_error": 2.0900461272856417,
+              "relative_conductivity_error": 0.3703815722102108
+            },
+            "candidate": {
+              "id": 9,
+              "reference_conductivity": 5.642953872714358,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.774628276384714,
+              "probe_error": 0.12768600403451558,
+              "conductivity_error": 2.155046127285642,
+              "relative_conductivity_error": 0.38190036209688666
+            }
+          },
+          {
+            "id": 10,
+            "frozen": {
+              "id": 10,
+              "reference_conductivity": 4.2053384919938805,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6478550529849647,
+              "probe_error": 0.21704414565798125,
+              "conductivity_error": 3.5926615080061195,
+              "relative_conductivity_error": 0.8543097101091446
+            },
+            "candidate": {
+              "id": 10,
+              "reference_conductivity": 4.2053384919938805,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6478550529849647,
+              "probe_error": 0.21704414565798125,
+              "conductivity_error": 3.5926615080061195,
+              "relative_conductivity_error": 0.8543097101091446
+            }
+          },
+          {
+            "id": 11,
+            "frozen": {
+              "id": 11,
+              "reference_conductivity": 6.220384824590853,
+              "prediction": null,
+              "terminated": true,
+              "valid": false,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.0,
+              "probe_error": null,
+              "conductivity_error": null,
+              "relative_conductivity_error": null
+            },
+            "candidate": {
+              "id": 11,
+              "reference_conductivity": 6.220384824590853,
+              "prediction": null,
+              "terminated": true,
+              "valid": false,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.0,
+              "probe_error": null,
+              "conductivity_error": null,
+              "relative_conductivity_error": null
+            }
+          },
+          {
+            "id": 12,
+            "frozen": {
+              "id": 12,
+              "reference_conductivity": 3.164497616242355,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6175794437193562,
+              "probe_error": 0.2409737824793332,
+              "conductivity_error": 4.568502383757645,
+              "relative_conductivity_error": 1.4436738268687523
+            },
+            "candidate": {
+              "id": 12,
+              "reference_conductivity": 3.164497616242355,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6158633161931265,
+              "probe_error": 0.24236511468328104,
+              "conductivity_error": 4.633502383757645,
+              "relative_conductivity_error": 1.464214212068089
+            }
+          },
+          {
+            "id": 13,
+            "frozen": {
+              "id": 13,
+              "reference_conductivity": 5.670973556089226,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.806092679223516,
+              "probe_error": 0.10777827822814601,
+              "conductivity_error": 2.127026443910774,
+              "relative_conductivity_error": 0.375072537876124
+            },
+            "candidate": {
+              "id": 13,
+              "reference_conductivity": 5.670973556089226,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.806092679223516,
+              "probe_error": 0.10777827822814601,
+              "conductivity_error": 2.127026443910774,
+              "relative_conductivity_error": 0.375072537876124
+            }
+          },
+          {
+            "id": 14,
+            "frozen": {
+              "id": 14,
+              "reference_conductivity": 6.060825732051806,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8060507358227533,
+              "probe_error": 0.10780429539286018,
+              "conductivity_error": 1.7371742679481939,
+              "relative_conductivity_error": 0.28662336532155963
+            },
+            "candidate": {
+              "id": 14,
+              "reference_conductivity": 6.060825732051806,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8060507358227533,
+              "probe_error": 0.10780429539286018,
+              "conductivity_error": 1.7371742679481939,
+              "relative_conductivity_error": 0.28662336532155963
+            }
+          },
+          {
+            "id": 15,
+            "frozen": {
+              "id": 15,
+              "reference_conductivity": 2.8857631552685414,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.4226181290999108,
+              "probe_error": 0.43064313788084974,
+              "conductivity_error": 4.847236844731459,
+              "relative_conductivity_error": 1.6797070944238277
+            },
+            "candidate": {
+              "id": 15,
+              "reference_conductivity": 2.8857631552685414,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.42081567405346104,
+              "probe_error": 0.4327801850132147,
+              "conductivity_error": 4.912236844731458,
+              "relative_conductivity_error": 1.7022314654489856
+            }
+          }
+        ]
+      }
+    },
+    "clipped_1epoch": {
+      "training": {
+        "groups": 4,
+        "rollouts": 16,
+        "nonconstant_reward_groups": 4,
+        "skipped_groups": 0,
+        "valid_rollouts": 10,
+        "terminated_rollouts": 16,
+        "optimizer_steps": 4
+      },
+      "evaluation": {
+        "eval_seed": 20261230,
+        "count": 16,
+        "decode": {
+          "method": "greedy",
+          "max_tokens": 12
+        },
+        "probe_tolerance": 0.05,
+        "relative_conductivity_tolerance": 0.1,
+        "frozen": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "valid_count": 15,
+          "success_rate": 0.125,
+          "conductivity_recovery_rate": 0.125,
+          "mean_reward": 0.6555899120407372,
+          "mean_probe_error_valid": 0.20466605289047096,
+          "mean_conductivity_error_valid": 2.961595217153624,
+          "mean_relative_conductivity_error_valid": 0.8626270253195513
+        },
+        "candidate": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "valid_count": 15,
+          "success_rate": 0.125,
+          "conductivity_recovery_rate": 0.125,
+          "mean_reward": 0.6547780830904416,
+          "mean_probe_error_valid": 0.20542482395715816,
+          "mean_conductivity_error_valid": 2.978928550486957,
+          "mean_relative_conductivity_error_valid": 0.8666524796286638
+        },
+        "paired_candidate_minus_frozen": {
+          "mean_reward_delta": -0.0008118289502955997,
+          "new_successes": 0,
+          "lost_successes": 0,
+          "new_conductivity_recoveries": 0,
+          "lost_conductivity_recoveries": 0,
+          "jointly_valid_count": 15,
+          "mean_conductivity_error_delta_jointly_valid": 0.01733333333333332,
+          "mean_relative_conductivity_error_delta_jointly_valid": 0.004025454309112538
+        },
+        "cases": [
+          {
+            "id": 0,
+            "frozen": {
+              "id": 0,
+              "reference_conductivity": 9.044117830431963,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8880461460051956,
+              "probe_error": 0.05936578555904859,
+              "conductivity_error": 1.2461178304319631,
+              "relative_conductivity_error": 0.1377821313029539
+            },
+            "candidate": {
+              "id": 0,
+              "reference_conductivity": 9.044117830431963,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8880461460051956,
+              "probe_error": 0.05936578555904859,
+              "conductivity_error": 1.2461178304319631,
+              "relative_conductivity_error": 0.1377821313029539
+            }
+          },
+          {
+            "id": 1,
+            "frozen": {
+              "id": 1,
+              "reference_conductivity": 1.8602007325436558,
+              "prediction": 8.3733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5126265600085957,
+              "probe_error": 0.33410382604878563,
+              "conductivity_error": 6.513099267456345,
+              "relative_conductivity_error": 3.501288411251334
+            },
+            "candidate": {
+              "id": 1,
+              "reference_conductivity": 1.8602007325436558,
+              "prediction": 8.3334,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5130951939785565,
+              "probe_error": 0.33364694385754134,
+              "conductivity_error": 6.473199267456343,
+              "relative_conductivity_error": 3.479839113171851
+            }
+          },
+          {
+            "id": 2,
+            "frozen": {
+              "id": 2,
+              "reference_conductivity": 8.933725213745609,
+              "prediction": 8.3733,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9473711225497364,
+              "probe_error": 0.02703218484703207,
+              "conductivity_error": 0.5604252137456083,
+              "relative_conductivity_error": 0.06273141386566566
+            },
+            "candidate": {
+              "id": 2,
+              "reference_conductivity": 8.933725213745609,
+              "prediction": 8.3334,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9434698962908429,
+              "probe_error": 0.02909541055227649,
+              "conductivity_error": 0.6003252137456094,
+              "relative_conductivity_error": 0.06719763585541416
+            }
+          },
+          {
+            "id": 3,
+            "frozen": {
+              "id": 3,
+              "reference_conductivity": 5.5178363956541565,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7067120247989833,
+              "probe_error": 0.17356600800386346,
+              "conductivity_error": 2.861963604345843,
+              "relative_conductivity_error": 0.5186749658978514
+            },
+            "candidate": {
+              "id": 3,
+              "reference_conductivity": 5.5178363956541565,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7067120247989833,
+              "probe_error": 0.17356600800386346,
+              "conductivity_error": 2.861963604345843,
+              "relative_conductivity_error": 0.5186749658978514
+            }
+          },
+          {
+            "id": 4,
+            "frozen": {
+              "id": 4,
+              "reference_conductivity": 5.741659559996694,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7323990754681754,
+              "probe_error": 0.15571486425719883,
+              "conductivity_error": 2.0563404400033063,
+              "relative_conductivity_error": 0.35814391614756247
+            },
+            "candidate": {
+              "id": 4,
+              "reference_conductivity": 5.741659559996694,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7323990754681754,
+              "probe_error": 0.15571486425719883,
+              "conductivity_error": 2.0563404400033063,
+              "relative_conductivity_error": 0.35814391614756247
+            }
+          },
+          {
+            "id": 5,
+            "frozen": {
+              "id": 5,
+              "reference_conductivity": 7.887496370062236,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9971843228355222,
+              "probe_error": 0.001409824320052877,
+              "conductivity_error": 0.4923036299377639,
+              "relative_conductivity_error": 0.062415702884675864
+            },
+            "candidate": {
+              "id": 5,
+              "reference_conductivity": 7.887496370062236,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9971843228355222,
+              "probe_error": 0.001409824320052877,
+              "conductivity_error": 0.4923036299377639,
+              "relative_conductivity_error": 0.062415702884675864
+            }
+          },
+          {
+            "id": 6,
+            "frozen": {
+              "id": 6,
+              "reference_conductivity": 2.8532117439846814,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.24409198666063925,
+              "probe_error": 0.7051050651113471,
+              "conductivity_error": 4.879788256015319,
+              "relative_conductivity_error": 1.7102790447653218
+            },
+            "candidate": {
+              "id": 6,
+              "reference_conductivity": 2.8532117439846814,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.24242009202975506,
+              "probe_error": 0.70854157015523,
+              "conductivity_error": 4.944788256015318,
+              "relative_conductivity_error": 1.7330603893805738
+            }
+          },
+          {
+            "id": 7,
+            "frozen": {
+              "id": 7,
+              "reference_conductivity": 4.619003781676025,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8090043928605829,
+              "probe_error": 0.10597546597501406,
+              "conductivity_error": 3.1789962183239746,
+              "relative_conductivity_error": 0.6882428265019653
+            },
+            "candidate": {
+              "id": 7,
+              "reference_conductivity": 4.619003781676025,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8090043928605829,
+              "probe_error": 0.10597546597501406,
+              "conductivity_error": 3.1789962183239746,
+              "relative_conductivity_error": 0.6882428265019653
+            }
+          },
+          {
+            "id": 8,
+            "frozen": {
+              "id": 8,
+              "reference_conductivity": 4.125753778595596,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5728124505169168,
+              "probe_error": 0.2785984636671479,
+              "conductivity_error": 3.6722462214044036,
+              "relative_conductivity_error": 0.8900788603663192
+            },
+            "candidate": {
+              "id": 8,
+              "reference_conductivity": 4.125753778595596,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5728124505169168,
+              "probe_error": 0.2785984636671479,
+              "conductivity_error": 3.6722462214044036,
+              "relative_conductivity_error": 0.8900788603663192
+            }
+          },
+          {
+            "id": 9,
+            "frozen": {
+              "id": 9,
+              "reference_conductivity": 5.642953872714358,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7789944700969471,
+              "probe_error": 0.12487566592840338,
+              "conductivity_error": 2.0900461272856417,
+              "relative_conductivity_error": 0.3703815722102108
+            },
+            "candidate": {
+              "id": 9,
+              "reference_conductivity": 5.642953872714358,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.774628276384714,
+              "probe_error": 0.12768600403451558,
+              "conductivity_error": 2.155046127285642,
+              "relative_conductivity_error": 0.38190036209688666
+            }
+          },
+          {
+            "id": 10,
+            "frozen": {
+              "id": 10,
+              "reference_conductivity": 4.2053384919938805,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6478550529849647,
+              "probe_error": 0.21704414565798125,
+              "conductivity_error": 3.5926615080061195,
+              "relative_conductivity_error": 0.8543097101091446
+            },
+            "candidate": {
+              "id": 10,
+              "reference_conductivity": 4.2053384919938805,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6478550529849647,
+              "probe_error": 0.21704414565798125,
+              "conductivity_error": 3.5926615080061195,
+              "relative_conductivity_error": 0.8543097101091446
+            }
+          },
+          {
+            "id": 11,
+            "frozen": {
+              "id": 11,
+              "reference_conductivity": 6.220384824590853,
+              "prediction": null,
+              "terminated": true,
+              "valid": false,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.0,
+              "probe_error": null,
+              "conductivity_error": null,
+              "relative_conductivity_error": null
+            },
+            "candidate": {
+              "id": 11,
+              "reference_conductivity": 6.220384824590853,
+              "prediction": null,
+              "terminated": true,
+              "valid": false,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.0,
+              "probe_error": null,
+              "conductivity_error": null,
+              "relative_conductivity_error": null
+            }
+          },
+          {
+            "id": 12,
+            "frozen": {
+              "id": 12,
+              "reference_conductivity": 3.164497616242355,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6175794437193562,
+              "probe_error": 0.2409737824793332,
+              "conductivity_error": 4.568502383757645,
+              "relative_conductivity_error": 1.4436738268687523
+            },
+            "candidate": {
+              "id": 12,
+              "reference_conductivity": 3.164497616242355,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6158633161931265,
+              "probe_error": 0.24236511468328104,
+              "conductivity_error": 4.633502383757645,
+              "relative_conductivity_error": 1.464214212068089
+            }
+          },
+          {
+            "id": 13,
+            "frozen": {
+              "id": 13,
+              "reference_conductivity": 5.670973556089226,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.806092679223516,
+              "probe_error": 0.10777827822814601,
+              "conductivity_error": 2.127026443910774,
+              "relative_conductivity_error": 0.375072537876124
+            },
+            "candidate": {
+              "id": 13,
+              "reference_conductivity": 5.670973556089226,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.806092679223516,
+              "probe_error": 0.10777827822814601,
+              "conductivity_error": 2.127026443910774,
+              "relative_conductivity_error": 0.375072537876124
+            }
+          },
+          {
+            "id": 14,
+            "frozen": {
+              "id": 14,
+              "reference_conductivity": 6.060825732051806,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8060507358227533,
+              "probe_error": 0.10780429539286018,
+              "conductivity_error": 1.7371742679481939,
+              "relative_conductivity_error": 0.28662336532155963
+            },
+            "candidate": {
+              "id": 14,
+              "reference_conductivity": 6.060825732051806,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8060507358227533,
+              "probe_error": 0.10780429539286018,
+              "conductivity_error": 1.7371742679481939,
+              "relative_conductivity_error": 0.28662336532155963
+            }
+          },
+          {
+            "id": 15,
+            "frozen": {
+              "id": 15,
+              "reference_conductivity": 2.8857631552685414,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.4226181290999108,
+              "probe_error": 0.43064313788084974,
+              "conductivity_error": 4.847236844731459,
+              "relative_conductivity_error": 1.6797070944238277
+            },
+            "candidate": {
+              "id": 15,
+              "reference_conductivity": 2.8857631552685414,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.42081567405346104,
+              "probe_error": 0.4327801850132147,
+              "conductivity_error": 4.912236844731458,
+              "relative_conductivity_error": 1.7022314654489856
+            }
+          }
+        ]
+      }
+    },
+    "clipped_2epoch": {
+      "training": {
+        "groups": 4,
+        "rollouts": 16,
+        "nonconstant_reward_groups": 4,
+        "skipped_groups": 0,
+        "valid_rollouts": 13,
+        "terminated_rollouts": 16,
+        "optimizer_steps": 8
+      },
+      "evaluation": {
+        "eval_seed": 20261230,
+        "count": 16,
+        "decode": {
+          "method": "greedy",
+          "max_tokens": 12
+        },
+        "probe_tolerance": 0.05,
+        "relative_conductivity_tolerance": 0.1,
+        "frozen": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "valid_count": 15,
+          "success_rate": 0.125,
+          "conductivity_recovery_rate": 0.125,
+          "mean_reward": 0.6555899120407372,
+          "mean_probe_error_valid": 0.20466605289047096,
+          "mean_conductivity_error_valid": 2.961595217153624,
+          "mean_relative_conductivity_error_valid": 0.8626270253195513
+        },
+        "candidate": {
+          "terminated_rate": 1,
+          "valid_rate": 0.9375,
+          "valid_count": 15,
+          "success_rate": 0.125,
+          "conductivity_recovery_rate": 0.125,
+          "mean_reward": 0.6551265797381914,
+          "mean_probe_error_valid": 0.20494646240265138,
+          "mean_conductivity_error_valid": 2.967061883820291,
+          "mean_relative_conductivity_error_valid": 0.8637229001948747
+        },
+        "paired_candidate_minus_frozen": {
+          "mean_reward_delta": -0.00046333230254574573,
+          "new_successes": 0,
+          "lost_successes": 0,
+          "new_conductivity_recoveries": 0,
+          "lost_conductivity_recoveries": 0,
+          "jointly_valid_count": 15,
+          "mean_conductivity_error_delta_jointly_valid": 0.005466666666666834,
+          "mean_relative_conductivity_error_delta_jointly_valid": 0.0010958748753234992
+        },
+        "cases": [
+          {
+            "id": 0,
+            "frozen": {
+              "id": 0,
+              "reference_conductivity": 9.044117830431963,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8880461460051956,
+              "probe_error": 0.05936578555904859,
+              "conductivity_error": 1.2461178304319631,
+              "relative_conductivity_error": 0.1377821313029539
+            },
+            "candidate": {
+              "id": 0,
+              "reference_conductivity": 9.044117830431963,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8880461460051956,
+              "probe_error": 0.05936578555904859,
+              "conductivity_error": 1.2461178304319631,
+              "relative_conductivity_error": 0.1377821313029539
+            }
+          },
+          {
+            "id": 1,
+            "frozen": {
+              "id": 1,
+              "reference_conductivity": 1.8602007325436558,
+              "prediction": 8.3733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5126265600085957,
+              "probe_error": 0.33410382604878563,
+              "conductivity_error": 6.513099267456345,
+              "relative_conductivity_error": 3.501288411251334
+            },
+            "candidate": {
+              "id": 1,
+              "reference_conductivity": 1.8602007325436558,
+              "prediction": 8.3398,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5130196937420959,
+              "probe_error": 0.33372052259370477,
+              "conductivity_error": 6.4795992674563445,
+              "relative_conductivity_error": 3.4832796020868564
+            }
+          },
+          {
+            "id": 2,
+            "frozen": {
+              "id": 2,
+              "reference_conductivity": 8.933725213745609,
+              "prediction": 8.3733,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9473711225497364,
+              "probe_error": 0.02703218484703207,
+              "conductivity_error": 0.5604252137456083,
+              "relative_conductivity_error": 0.06273141386566566
+            },
+            "candidate": {
+              "id": 2,
+              "reference_conductivity": 8.933725213745609,
+              "prediction": 8.3398,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.944097083495047,
+              "probe_error": 0.028763137719575838,
+              "conductivity_error": 0.5939252137456084,
+              "relative_conductivity_error": 0.06648124937084288
+            }
+          },
+          {
+            "id": 3,
+            "frozen": {
+              "id": 3,
+              "reference_conductivity": 5.5178363956541565,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7067120247989833,
+              "probe_error": 0.17356600800386346,
+              "conductivity_error": 2.861963604345843,
+              "relative_conductivity_error": 0.5186749658978514
+            },
+            "candidate": {
+              "id": 3,
+              "reference_conductivity": 5.5178363956541565,
+              "prediction": 8.3398,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7089842085355416,
+              "probe_error": 0.17196101278376474,
+              "conductivity_error": 2.821963604345844,
+              "relative_conductivity_error": 0.5114257477022008
+            }
+          },
+          {
+            "id": 4,
+            "frozen": {
+              "id": 4,
+              "reference_conductivity": 5.741659559996694,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7323990754681754,
+              "probe_error": 0.15571486425719883,
+              "conductivity_error": 2.0563404400033063,
+              "relative_conductivity_error": 0.35814391614756247
+            },
+            "candidate": {
+              "id": 4,
+              "reference_conductivity": 5.741659559996694,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7323990754681754,
+              "probe_error": 0.15571486425719883,
+              "conductivity_error": 2.0563404400033063,
+              "relative_conductivity_error": 0.35814391614756247
+            }
+          },
+          {
+            "id": 5,
+            "frozen": {
+              "id": 5,
+              "reference_conductivity": 7.887496370062236,
+              "prediction": 8.3798,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9971843228355222,
+              "probe_error": 0.001409824320052877,
+              "conductivity_error": 0.4923036299377639,
+              "relative_conductivity_error": 0.062415702884675864
+            },
+            "candidate": {
+              "id": 5,
+              "reference_conductivity": 7.887496370062236,
+              "prediction": 8.3398,
+              "terminated": true,
+              "valid": true,
+              "success": true,
+              "conductivity_recovered": true,
+              "reward": 0.9974004095054377,
+              "probe_error": 0.0013014876486359128,
+              "conductivity_error": 0.45230362993776474,
+              "relative_conductivity_error": 0.05734438517835995
+            }
+          },
+          {
+            "id": 6,
+            "frozen": {
+              "id": 6,
+              "reference_conductivity": 2.8532117439846814,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.24409198666063925,
+              "probe_error": 0.7051050651113471,
+              "conductivity_error": 4.879788256015319,
+              "relative_conductivity_error": 1.7102790447653218
+            },
+            "candidate": {
+              "id": 6,
+              "reference_conductivity": 2.8532117439846814,
+              "prediction": 7.7,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.24495608101953548,
+              "probe_error": 0.7033381728256813,
+              "conductivity_error": 4.846788256015319,
+              "relative_conductivity_error": 1.6987131313452708
+            }
+          },
+          {
+            "id": 7,
+            "frozen": {
+              "id": 7,
+              "reference_conductivity": 4.619003781676025,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8090043928605829,
+              "probe_error": 0.10597546597501406,
+              "conductivity_error": 3.1789962183239746,
+              "relative_conductivity_error": 0.6882428265019653
+            },
+            "candidate": {
+              "id": 7,
+              "reference_conductivity": 4.619003781676025,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8090043928605829,
+              "probe_error": 0.10597546597501406,
+              "conductivity_error": 3.1789962183239746,
+              "relative_conductivity_error": 0.6882428265019653
+            }
+          },
+          {
+            "id": 8,
+            "frozen": {
+              "id": 8,
+              "reference_conductivity": 4.125753778595596,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5728124505169168,
+              "probe_error": 0.2785984636671479,
+              "conductivity_error": 3.6722462214044036,
+              "relative_conductivity_error": 0.8900788603663192
+            },
+            "candidate": {
+              "id": 8,
+              "reference_conductivity": 4.125753778595596,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.5728124505169168,
+              "probe_error": 0.2785984636671479,
+              "conductivity_error": 3.6722462214044036,
+              "relative_conductivity_error": 0.8900788603663192
+            }
+          },
+          {
+            "id": 9,
+            "frozen": {
+              "id": 9,
+              "reference_conductivity": 5.642953872714358,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.7789944700969471,
+              "probe_error": 0.12487566592840338,
+              "conductivity_error": 2.0900461272856417,
+              "relative_conductivity_error": 0.3703815722102108
+            },
+            "candidate": {
+              "id": 9,
+              "reference_conductivity": 5.642953872714358,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.774628276384714,
+              "probe_error": 0.12768600403451558,
+              "conductivity_error": 2.155046127285642,
+              "relative_conductivity_error": 0.38190036209688666
+            }
+          },
+          {
+            "id": 10,
+            "frozen": {
+              "id": 10,
+              "reference_conductivity": 4.2053384919938805,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6478550529849647,
+              "probe_error": 0.21704414565798125,
+              "conductivity_error": 3.5926615080061195,
+              "relative_conductivity_error": 0.8543097101091446
+            },
+            "candidate": {
+              "id": 10,
+              "reference_conductivity": 4.2053384919938805,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6478550529849647,
+              "probe_error": 0.21704414565798125,
+              "conductivity_error": 3.5926615080061195,
+              "relative_conductivity_error": 0.8543097101091446
+            }
+          },
+          {
+            "id": 11,
+            "frozen": {
+              "id": 11,
+              "reference_conductivity": 6.220384824590853,
+              "prediction": null,
+              "terminated": true,
+              "valid": false,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.0,
+              "probe_error": null,
+              "conductivity_error": null,
+              "relative_conductivity_error": null
+            },
+            "candidate": {
+              "id": 11,
+              "reference_conductivity": 6.220384824590853,
+              "prediction": null,
+              "terminated": true,
+              "valid": false,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.0,
+              "probe_error": null,
+              "conductivity_error": null,
+              "relative_conductivity_error": null
+            }
+          },
+          {
+            "id": 12,
+            "frozen": {
+              "id": 12,
+              "reference_conductivity": 3.164497616242355,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6175794437193562,
+              "probe_error": 0.2409737824793332,
+              "conductivity_error": 4.568502383757645,
+              "relative_conductivity_error": 1.4436738268687523
+            },
+            "candidate": {
+              "id": 12,
+              "reference_conductivity": 3.164497616242355,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.6158633161931265,
+              "probe_error": 0.24236511468328104,
+              "conductivity_error": 4.633502383757645,
+              "relative_conductivity_error": 1.464214212068089
+            }
+          },
+          {
+            "id": 13,
+            "frozen": {
+              "id": 13,
+              "reference_conductivity": 5.670973556089226,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.806092679223516,
+              "probe_error": 0.10777827822814601,
+              "conductivity_error": 2.127026443910774,
+              "relative_conductivity_error": 0.375072537876124
+            },
+            "candidate": {
+              "id": 13,
+              "reference_conductivity": 5.670973556089226,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.806092679223516,
+              "probe_error": 0.10777827822814601,
+              "conductivity_error": 2.127026443910774,
+              "relative_conductivity_error": 0.375072537876124
+            }
+          },
+          {
+            "id": 14,
+            "frozen": {
+              "id": 14,
+              "reference_conductivity": 6.060825732051806,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8060507358227533,
+              "probe_error": 0.10780429539286018,
+              "conductivity_error": 1.7371742679481939,
+              "relative_conductivity_error": 0.28662336532155963
+            },
+            "candidate": {
+              "id": 14,
+              "reference_conductivity": 6.060825732051806,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.8060507358227533,
+              "probe_error": 0.10780429539286018,
+              "conductivity_error": 1.7371742679481939,
+              "relative_conductivity_error": 0.28662336532155963
+            }
+          },
+          {
+            "id": 15,
+            "frozen": {
+              "id": 15,
+              "reference_conductivity": 2.8857631552685414,
+              "prediction": 7.733,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.4226181290999108,
+              "probe_error": 0.43064313788084974,
+              "conductivity_error": 4.847236844731459,
+              "relative_conductivity_error": 1.6797070944238277
+            },
+            "candidate": {
+              "id": 15,
+              "reference_conductivity": 2.8857631552685414,
+              "prediction": 7.798,
+              "terminated": true,
+              "valid": true,
+              "success": false,
+              "conductivity_recovered": false,
+              "reward": 0.42081567405346104,
+              "probe_error": 0.4327801850132147,
+              "conductivity_error": 4.912236844731458,
+              "relative_conductivity_error": 1.7022314654489856
+            }
+          }
+        ]
+      }
+    }
+  },
+  "matched_actual_rollouts": true,
+  "matched_actual_optimizer_steps": false
+}
