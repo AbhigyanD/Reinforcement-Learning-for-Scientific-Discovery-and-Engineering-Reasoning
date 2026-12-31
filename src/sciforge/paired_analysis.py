@@ -1,6 +1,7 @@
 """Auditable paired evaluation analysis, independent of model-training dependencies."""
 
 import math
+from statistics import mean
 
 
 def matched_cases(evaluation: dict) -> list[dict]:
@@ -56,4 +57,26 @@ def validate_case_metrics(evaluation: dict) -> list[dict]:
                 raise ValueError("Case pass flag contradicts threshold")
             if not math.isclose(row["reward"], math.exp(-row["probe_error"] / 0.5), abs_tol=1e-12):
                 raise ValueError("Reward inconsistent with probe error")
+    return cases
+
+
+def audit_summary(evaluation: dict) -> list[dict]:
+    """Recompute all reported per-policy summary values from matched cases."""
+    cases = validate_case_metrics(evaluation)
+    for policy in ("frozen", "candidate"):
+        rows = [case[policy] for case in cases]
+        valid = [row for row in rows if row["valid"]]
+        expected = {"valid_count": len(valid), "mean_reward": mean(r["reward"] for r in rows)}
+        for metric, column in (("terminated_rate", "terminated"), ("valid_rate", "valid"),
+                               ("success_rate", "success"),
+                               ("conductivity_recovery_rate", "conductivity_recovered")):
+            expected[metric] = mean(row[column] for row in rows)
+        for column in ("probe_error", "conductivity_error", "relative_conductivity_error"):
+            expected[f"mean_{column}_valid"] = mean(r[column] for r in valid) if valid else None
+        for key, value in expected.items():
+            actual = evaluation[policy][key]
+            if value is None and actual is None:
+                continue
+            if value is None or actual is None or not math.isclose(value, actual, abs_tol=1e-12):
+                raise ValueError(f"Summary mismatch: {policy}.{key}")
     return cases

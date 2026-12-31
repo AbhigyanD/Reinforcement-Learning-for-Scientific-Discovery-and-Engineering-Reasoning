@@ -44,3 +44,11 @@ def test_validate_case_metrics(evaluation):
     row["conductivity_error"] = 0
     with pytest.raises(ValueError, match="Invalid answer"):
         pa.validate_case_metrics(changed)
+
+
+def test_audit_summary(evaluation):
+    assert pa.audit_summary(evaluation)
+    broken = copy.deepcopy(evaluation)
+    broken["candidate"]["conductivity_recovery_rate"] = 1
+    with pytest.raises(ValueError, match="Summary mismatch"):
+        pa.audit_summary(broken)
