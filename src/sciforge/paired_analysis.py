@@ -156,3 +156,15 @@ def binary_analysis(cases: list[dict], flag: str, **bootstrap_settings) -> dict:
     deltas = [int(c["candidate"][flag]) - int(c["frozen"][flag]) for c in cases]
     return {**table, "exact_two_sided_pvalue": exact_paired_pvalue(table["gained"], table["lost"]),
             "case_bootstrap": bootstrap_mean(deltas, **bootstrap_settings)}
+
+
+def error_analysis(cases: list[dict], field: str, **bootstrap_settings) -> dict:
+    """Use only jointly valid rows for conditional error changes; reward uses all rows."""
+    if field not in ("reward", "probe_error", "conductivity_error", "relative_conductivity_error"):
+        raise ValueError("Unsupported continuous metric")
+    selected = cases if field == "reward" else [
+        c for c in cases if c["frozen"]["valid"] and c["candidate"]["valid"]
+    ]
+    values = [c["candidate"][field] - c["frozen"][field] for c in selected]
+    return {"total_count": len(cases), "included_count": len(values),
+            "case_bootstrap": bootstrap_mean(values, **bootstrap_settings) if values else None}

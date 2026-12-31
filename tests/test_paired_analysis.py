@@ -95,3 +95,15 @@ def test_binary_analysis(evaluation):
     assert report["rate_delta"] == report["case_bootstrap"]["mean_delta"]
     assert report["count"] == 16
     assert 0 <= report["exact_two_sided_pvalue"] <= 1
+
+
+def test_error_analysis(evaluation):
+    cases = pa.audit_summary(evaluation)
+    assert pa.error_analysis(cases, "reward", draws=20)["included_count"] == 16
+    outcome = pa.error_analysis(cases, "relative_conductivity_error", draws=20)
+    assert outcome["included_count"] == 15
+    assert outcome["case_bootstrap"]["mean_delta"] == pytest.approx(
+        evaluation["paired_candidate_minus_frozen"]["mean_relative_conductivity_error_delta_jointly_valid"]
+    )
+    failed = [{"frozen": {"valid": False}, "candidate": {"valid": False}}]
+    assert pa.error_analysis(failed, "probe_error")["case_bootstrap"] is None
