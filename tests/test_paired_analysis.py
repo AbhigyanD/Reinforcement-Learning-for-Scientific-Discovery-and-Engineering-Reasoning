@@ -69,3 +69,12 @@ def test_paired_contingency():
     }
     with pytest.raises(ValueError, match="Unsupported"):
         pa.paired_contingency(cases, "reward")
+
+
+def test_exact_paired_pvalue():
+    assert pa.exact_paired_pvalue(0, 0) == 1
+    assert pa.exact_paired_pvalue(5, 0) == pytest.approx(0.0625)
+    assert pa.exact_paired_pvalue(0, 5) == pytest.approx(0.0625)
+    assert pa.exact_paired_pvalue(1000, 1000) == 1
+    with pytest.raises(ValueError):
+        pa.exact_paired_pvalue(-1, 1)

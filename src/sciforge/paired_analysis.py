@@ -113,3 +113,15 @@ def paired_contingency(cases: list[dict], flag: str) -> dict:
         key = "both_pass" if a and b else "both_fail" if not a and not b else "gained" if b else "lost"
         result[key] += 1
     return {**result, "count": len(cases), "rate_delta": (result["gained"] - result["lost"]) / len(cases)}
+
+
+def exact_paired_pvalue(gained: int, lost: int) -> float:
+    """Two-sided exact McNemar test under equal discordant outcome probability."""
+    if min(gained, lost) < 0 or type(gained) is not int or type(lost) is not int:
+        raise ValueError("Discordant counts must be nonnegative integers")
+    n = gained + lost
+    if not n:
+        return 1.0
+    # Integer binomial coefficients avoid overflow in intermediate float powers.
+    numerator = 2 * sum(math.comb(n, k) for k in range(min(gained, lost) + 1))
+    return min(1.0, numerator / (1 << n))
