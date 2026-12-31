@@ -148,3 +148,11 @@ def bootstrap_mean(values, *, draws: int = 2000, seed: int = 2027, confidence: f
     low, high = np.quantile(estimates, [tail, 1 - tail])
     return {"mean_delta": float(data.mean()), "interval": [float(low), float(high)],
             "count": len(data), "draws": draws, "seed": seed, "confidence": confidence}
+
+
+def binary_analysis(cases: list[dict], flag: str, **bootstrap_settings) -> dict:
+    """Report paired counts, exact test and case-resampling uncertainty."""
+    table = paired_contingency(cases, flag)
+    deltas = [int(c["candidate"][flag]) - int(c["frozen"][flag]) for c in cases]
+    return {**table, "exact_two_sided_pvalue": exact_paired_pvalue(table["gained"], table["lost"]),
+            "case_bootstrap": bootstrap_mean(deltas, **bootstrap_settings)}

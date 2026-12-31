@@ -88,3 +88,10 @@ def test_bootstrap_mean():
     assert a["interval"][0] < 0 < a["interval"][1]
     with pytest.raises(ValueError):
         pa.bootstrap_mean([float("nan")])
+
+
+def test_binary_analysis(evaluation):
+    report = pa.binary_analysis(pa.audit_summary(evaluation), "conductivity_recovered", draws=50)
+    assert report["rate_delta"] == report["case_bootstrap"]["mean_delta"]
+    assert report["count"] == 16
+    assert 0 <= report["exact_two_sided_pvalue"] <= 1
