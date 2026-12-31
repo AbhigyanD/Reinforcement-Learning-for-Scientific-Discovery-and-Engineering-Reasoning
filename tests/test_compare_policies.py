@@ -82,6 +82,8 @@ def test_distinct_recovery_and_case_pairs(monkeypatch):
     assert paired["jointly_valid_count"] == 2
     assert paired["mean_relative_conductivity_error_delta_jointly_valid"] == 0
     assert [case["id"] for case in report["cases"]] == [0, 1, 2]
+    assert len(report["dataset_sha256"]) == 64
+    assert report["cases"][0]["task"] == task.public_prompt()
     assert report["cases"][0]["frozen"]["success"]
     assert not report["cases"][0]["frozen"]["conductivity_recovered"]
     invalid = report["cases"][2]["frozen"]

@@ -13,6 +13,7 @@ import torch
 
 from .benchmark import task_from_prompt
 from .checkpoint import load_policy
+from .dataset_manifest import dataset_fingerprint
 from .environment import evaluate_proposal
 from .generate import generate
 from .scientific_sft import VOCAB, encode, prompt
@@ -109,6 +110,7 @@ def compare(
     jointly_valid = [(a, b) for a, b in pairs if a["valid"] and b["valid"]]
     report = {
         "eval_seed": eval_seed,
+        "dataset_sha256": dataset_fingerprint(rows),
         "count": count,
         "decode": {"method": "greedy", "max_tokens": max_tokens},
         "probe_tolerance": tolerance,
@@ -138,7 +140,8 @@ def compare(
     }
     if include_cases:
         report["cases"] = [
-            {"id": a["id"], "frozen": a, "candidate": b} for a, b in pairs
+            {"id": a["id"], "task": row["task"], "frozen": a, "candidate": b}
+            for row, (a, b) in zip(rows, pairs, strict=True)
         ]
     return report
 
