@@ -87,6 +87,7 @@ def main() -> None:
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=default)
     parser.add_argument("--eval-seed", required=True, type=int)
     parser.add_argument("--include-cases", action="store_true")
+    parser.add_argument("--match-optimizer-updates", action="store_true")
     suite = run_suite(**vars(parser.parse_args()))
     suite["summary"] = summarize_suite(suite)
     suite["budget_audit"] = audit_budgets(suite)

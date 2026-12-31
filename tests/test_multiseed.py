@@ -65,3 +65,18 @@ def test_multiseed_cli_requires_eval_seed(monkeypatch):
     with pytest.raises(SystemExit) as error:
         ms.main()
     assert error.value.code == 2
+
+
+def test_cli_passes_optimizer_cap(monkeypatch, capsys):
+    captured = {}
+
+    def fake_suite(**kwargs):
+        captured.update(kwargs)
+        return {"reports": []}
+
+    monkeypatch.setattr("sys.argv", ["multiseed", "--eval-seed", "88", "--match-optimizer-updates"])
+    monkeypatch.setattr(ms, "run_suite", fake_suite)
+    monkeypatch.setattr(ms, "summarize_suite", lambda suite: {})
+    ms.main()
+    assert captured["match_optimizer_updates"] is True
+    assert "budget_audit" in capsys.readouterr().out
