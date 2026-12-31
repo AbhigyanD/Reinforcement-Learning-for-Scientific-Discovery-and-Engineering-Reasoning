@@ -80,3 +80,22 @@ def audit_summary(evaluation: dict) -> list[dict]:
             if value is None or actual is None or not math.isclose(value, actual, abs_tol=1e-12):
                 raise ValueError(f"Summary mismatch: {policy}.{key}")
     return cases
+
+
+def audit_ablation(report: dict) -> dict[str, list[dict]]:
+    """Ensure every continuation uses the identical frozen baseline and task sequence."""
+    if not report.get("arms"):
+        raise ValueError("No ablation arms")
+    records = {}
+    signature = None
+    for name, arm in report["arms"].items():
+        evaluation = arm["evaluation"]
+        cases = audit_summary(evaluation)
+        current = (evaluation["eval_seed"], evaluation["count"], evaluation["decode"],
+                   evaluation["probe_tolerance"], evaluation["relative_conductivity_tolerance"],
+                   [pair["frozen"] for pair in cases])
+        if signature is not None and current != signature:
+            raise ValueError("Ablation arms disagree on evaluation or frozen policy")
+        signature = current
+        records[name] = cases
+    return records

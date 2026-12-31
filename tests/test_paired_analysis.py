@@ -52,3 +52,10 @@ def test_audit_summary(evaluation):
     broken["candidate"]["conductivity_recovery_rate"] = 1
     with pytest.raises(ValueError, match="Summary mismatch"):
         pa.audit_summary(broken)
+
+
+def test_ablation_audit(run_report):
+    assert set(pa.audit_ablation(run_report)) == set(run_report["arms"])
+    run_report["arms"]["onpolicy"]["evaluation"]["eval_seed"] += 1
+    with pytest.raises(ValueError, match="disagree"):
+        pa.audit_ablation(run_report)
