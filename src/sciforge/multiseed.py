@@ -59,3 +59,19 @@ def summarize_suite(suite: dict) -> dict:
     return {"replicate_count": len(reports), "dataset_sha256": fingerprint,
             "variation_unit": "training replicate conditional on shared evaluation split",
             "arms": output}
+
+
+def audit_budgets(suite: dict) -> dict:
+    """Expose rollout and optimizer comparability for every independent replicate."""
+    result = []
+    for report in suite["reports"]:
+        arms = {name: {key: arm["training"][key] for key in ("rollouts", "optimizer_steps")}
+                for name, arm in report["arms"].items()}
+        if not arms:
+            raise ValueError("No training budgets")
+        result.append({"sft_seed": report["seeds"]["sft_train"], "arms": arms,
+                       "rollouts_matched": len({a["rollouts"] for a in arms.values()}) == 1,
+                       "optimizer_steps_matched": len({a["optimizer_steps"] for a in arms.values()}) == 1})
+    return {"replicates": result,
+            "all_rollouts_matched": bool(result) and all(r["rollouts_matched"] for r in result),
+            "all_optimizer_steps_matched": bool(result) and all(r["optimizer_steps_matched"] for r in result)}

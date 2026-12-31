@@ -48,3 +48,13 @@ def test_replicate_summary_no_pseudoreplication():
     reports[1]["seeds"]["rl_train"] = reports[0]["seeds"]["rl_train"]
     with pytest.raises(ValueError, match="overlap"):
         ms.summarize_suite(suite)
+
+
+def test_audit_budgets():
+    report = {"seeds": {"sft_train": 42}, "arms": {
+        "a": {"training": {"rollouts": 32, "optimizer_steps": 4}},
+        "b": {"training": {"rollouts": 32, "optimizer_steps": 8}},
+    }}
+    audit = ms.audit_budgets({"reports": [report]})
+    assert audit["all_rollouts_matched"]
+    assert not audit["all_optimizer_steps_matched"]
