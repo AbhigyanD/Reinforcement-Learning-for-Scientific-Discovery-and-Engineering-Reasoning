@@ -25,3 +25,15 @@ def test_benchmark_reproducible():
 def test_invalid_tolerance(tolerance):
     with pytest.raises(ValueError):
         benchmark(2, tolerance=tolerance)
+
+
+def test_baseline_parameter_recovery_metrics():
+    from sciforge.benchmark import benchmark
+
+    report = benchmark(20, 20261231)
+    assert report["relative_conductivity_tolerance"] == 0.1
+    assert report["methods"]["analytical"]["conductivity_recovery_rate"] == 1
+    assert 0 <= report["methods"]["midpoint"]["conductivity_recovery_rate"] <= 1
+    assert report["methods"]["analytical"]["mean_relative_conductivity_error"] < 1e-8
+    with pytest.raises(ValueError, match="relative tolerance"):
+        benchmark(20, relative_tolerance=float("nan"))
