@@ -65,3 +65,24 @@ def test_cli_programmatic_smoke(tmp_path):
     assert stats["train_seed"] == 44 and stats["rollouts"] == 2
     assert stats["optimizer_steps"] in (0, 2)
     assert output.exists()
+
+
+def test_optimizer_cap_preserves_rollout_budget(monkeypatch):
+    from sciforge import clipped_grpo as cg
+
+    calls = []
+
+    def optimize(model, reference, optimizer, samples, rewards, *, epochs, epsilon, beta):
+        calls.append(epochs)
+        return {"nonconstant_rewards": True, "optimizer_steps": epochs, "epochs": []}
+
+    monkeypatch.setattr(cg, "optimize_group", optimize)
+    capped = cg.run(steps=3, group_size=2, epochs=2, max_optimizer_steps=3)
+    assert calls == [2, 1]
+    assert capped["optimizer_steps"] == 3
+    assert capped["rollouts"] == 6
+    assert [row["allowed_epochs"] for row in capped["history"]] == [2, 1, 0]
+    zero = cg.run(steps=2, group_size=2, max_optimizer_steps=0)
+    assert zero["optimizer_steps"] == 0 and zero["rollouts"] == 4
+    with pytest.raises(ValueError, match="cap"):
+        cg.run(steps=1, group_size=2, max_optimizer_steps=-1)

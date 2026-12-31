@@ -80,9 +80,16 @@ def optimize_group(model, reference, optimizer, samples, rewards, *, epochs, eps
 
 
 def run(*, steps=10, group_size=8, epochs=2, seed=44, checkpoint=None,
-        output_checkpoint=None, epsilon=0.2, beta=0.04, max_tokens=12):
+        output_checkpoint=None, epsilon=0.2, beta=0.04, max_tokens=12,
+        max_optimizer_steps=None):
     if min(steps, epochs, max_tokens) < 1 or group_size < 2 or seed < 0:
         raise ValueError("Expected positive budgets, at least two rollouts, and nonnegative seed")
+    if not math.isfinite(epsilon) or not 0 < epsilon < 1:
+        raise ValueError("epsilon must be finite and in (0, 1)")
+    if not math.isfinite(beta) or beta < 0:
+        raise ValueError("beta must be finite and nonnegative")
+    if max_optimizer_steps is not None and (type(max_optimizer_steps) is not int or max_optimizer_steps < 0):
+        raise ValueError("Optimizer step cap must be a nonnegative integer")
     if (checkpoint is not None and output_checkpoint is not None
             and Path(checkpoint).resolve() == Path(output_checkpoint).resolve()):
         raise ValueError("Output checkpoint must not overwrite the frozen starting policy")
@@ -98,13 +105,24 @@ def run(*, steps=10, group_size=8, epochs=2, seed=44, checkpoint=None,
     reference = frozen_reference(model)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
     history = []
+    updates = 0
     for row in generate(steps, seed):
         samples = [sample_completion(model, encode(prompt(row)), max_tokens=max_tokens,
                                      eos_id=VOCAB.index("\n")) for _ in range(group_size)]
         scores = [score_completion(row, sample) for sample in samples]
         rewards = [score["reward"] for score in scores]
-        stats = optimize_group(model, reference, optimizer, samples, rewards,
-                               epochs=epochs, epsilon=epsilon, beta=beta)
+        allowed_epochs = epochs if max_optimizer_steps is None else min(
+            epochs, max_optimizer_steps - updates
+        )
+        if allowed_epochs:
+            stats = optimize_group(model, reference, optimizer, samples, rewards,
+                                   epochs=allowed_epochs, epsilon=epsilon, beta=beta)
+        else:
+            # Still sample every scheduled rollout, so the rollout budget is matched.
+            stats = {"nonconstant_rewards": max(rewards) > min(rewards),
+                     "initial_max_log_ratio_error": None, "optimizer_steps": 0, "epochs": []}
+        stats["allowed_epochs"] = allowed_epochs
+        updates += stats["optimizer_steps"]
         history.append({**stats, "mean_reward": sum(rewards) / group_size,
                         "valid_rollouts": sum(score["valid"] for score in scores),
                         "terminated_rollouts": sum(sample.terminated for sample in samples)})
@@ -112,7 +130,7 @@ def run(*, steps=10, group_size=8, epochs=2, seed=44, checkpoint=None,
         save_policy(model, output_checkpoint, VOCAB)
     return {"train_seed": seed, "steps": steps, "group_size": group_size, "epochs": epochs,
             "epsilon": epsilon, "beta": beta, "max_tokens": max_tokens,
-            "rollouts": steps * group_size,
+            "rollouts": steps * group_size, "max_optimizer_steps": max_optimizer_steps,
             "optimizer_steps": sum(item["optimizer_steps"] for item in history),
             "history": history}
 
@@ -128,6 +146,7 @@ def main():
     parser.add_argument("--epsilon", type=float, default=0.2)
     parser.add_argument("--beta", type=float, default=0.04)
     parser.add_argument("--max-tokens", type=int, default=12)
+    parser.add_argument("--max-optimizer-steps", type=int)
     print(json.dumps(run(**vars(parser.parse_args())), allow_nan=False))
 
 
