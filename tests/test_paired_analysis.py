@@ -59,3 +59,13 @@ def test_ablation_audit(run_report):
     run_report["arms"]["onpolicy"]["evaluation"]["eval_seed"] += 1
     with pytest.raises(ValueError, match="disagree"):
         pa.audit_ablation(run_report)
+
+
+def test_paired_contingency():
+    cases = [{"frozen": {"success": a}, "candidate": {"success": b}}
+             for a, b in [(True, True), (False, False), (False, True), (False, True), (True, False)]]
+    assert pa.paired_contingency(cases, "success") == {
+        "both_pass": 1, "both_fail": 1, "gained": 2, "lost": 1, "count": 5, "rate_delta": 0.2,
+    }
+    with pytest.raises(ValueError, match="Unsupported"):
+        pa.paired_contingency(cases, "reward")

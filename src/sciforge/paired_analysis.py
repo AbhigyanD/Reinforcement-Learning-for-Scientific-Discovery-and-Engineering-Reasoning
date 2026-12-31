@@ -99,3 +99,17 @@ def audit_ablation(report: dict) -> dict[str, list[dict]]:
         signature = current
         records[name] = cases
     return records
+
+
+def paired_contingency(cases: list[dict], flag: str) -> dict:
+    """Count concordant and discordant paired binary outcomes."""
+    if flag not in ("success", "conductivity_recovered", "valid", "terminated"):
+        raise ValueError("Unsupported binary metric")
+    if not cases:
+        raise ValueError("No cases")
+    result = {"both_pass": 0, "both_fail": 0, "gained": 0, "lost": 0}
+    for case in cases:
+        a, b = case["frozen"][flag], case["candidate"][flag]
+        key = "both_pass" if a and b else "both_fail" if not a and not b else "gained" if b else "lost"
+        result[key] += 1
+    return {**result, "count": len(cases), "rate_delta": (result["gained"] - result["lost"]) / len(cases)}
