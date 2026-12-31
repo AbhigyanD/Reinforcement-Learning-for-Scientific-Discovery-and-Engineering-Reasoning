@@ -9,7 +9,9 @@ from statistics import mean
 
 import numpy as np
 
+from .benchmark import task_from_prompt
 from .dataset_manifest import dataset_fingerprint
+from .environment import evaluate_proposal
 
 
 def matched_cases(evaluation: dict) -> list[dict]:
@@ -73,9 +75,26 @@ def validate_case_metrics(evaluation: dict) -> list[dict]:
     return cases
 
 
+def replay_verifier(evaluation: dict) -> list[dict]:
+    """Re-score exported predictions independently when public task context is present."""
+    cases = validate_case_metrics(evaluation)
+    if not all("task" in pair for pair in cases):
+        raise ValueError("Public task context is required for verifier replay")
+    for pair in cases:
+        task = task_from_prompt(pair["task"])
+        for row in (pair["frozen"], pair["candidate"]):
+            score = evaluate_proposal(task, row["prediction"])
+            if score["valid"] != row["valid"]:
+                raise ValueError("Verifier validity mismatch")
+            if row["valid"] and not math.isclose(score["error"], row["probe_error"], abs_tol=1e-9):
+                raise ValueError("Verifier probe error mismatch")
+    return cases
+
+
 def audit_summary(evaluation: dict) -> list[dict]:
     """Recompute all reported per-policy summary values from matched cases."""
-    cases = validate_case_metrics(evaluation)
+    cases = (replay_verifier(evaluation) if "dataset_sha256" in evaluation
+             else validate_case_metrics(evaluation))
     for policy in ("frozen", "candidate"):
         rows = [case[policy] for case in cases]
         valid = [row for row in rows if row["valid"]]

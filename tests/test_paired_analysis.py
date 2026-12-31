@@ -140,3 +140,26 @@ def test_audit_fingerprint(evaluation):
     evaluation["cases"][0]["task"]["example"] = -1
     with pytest.raises(ValueError, match="fingerprint"):
         pa.matched_cases(evaluation)
+
+
+def test_replay_verifier():
+    import math
+
+    from sciforge.environment import HeatInverseTask, evaluate_proposal
+    from sciforge.physics import HeatProblem
+
+    task = HeatInverseTask.from_problem(HeatProblem(9.5, heat_source=2.1))
+    score = evaluate_proposal(task, 5.0)
+    row = {"id": 0, "reference_conductivity": 9.5, "prediction": 5.0, "terminated": True,
+           "valid": True, "success": True, "conductivity_recovered": False,
+           "reward": score["reward"], "probe_error": score["error"], "conductivity_error": 4.5,
+           "relative_conductivity_error": 4.5/9.5}
+    report = {"count": 1, "probe_tolerance": 0.05, "relative_conductivity_tolerance": 0.1,
+              "cases": [{"id": 0, "task": task.public_prompt(), "frozen": row.copy(),
+                         "candidate": row.copy()}]}
+    assert pa.replay_verifier(report)
+    changed = report["cases"][0]["candidate"]
+    changed["probe_error"] = 0.01
+    changed["reward"] = math.exp(-0.01 / 0.5)
+    with pytest.raises(ValueError, match="Verifier probe error mismatch"):
+        pa.replay_verifier(report)
