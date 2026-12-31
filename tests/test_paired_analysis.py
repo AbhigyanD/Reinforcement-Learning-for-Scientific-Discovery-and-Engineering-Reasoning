@@ -78,3 +78,13 @@ def test_exact_paired_pvalue():
     assert pa.exact_paired_pvalue(1000, 1000) == 1
     with pytest.raises(ValueError):
         pa.exact_paired_pvalue(-1, 1)
+
+
+def test_bootstrap_mean():
+    assert pa.bootstrap_mean([0.5] * 3, draws=10)["interval"] == [0.5, 0.5]
+    a = pa.bootstrap_mean([-1, 0, 1], draws=300, seed=8)
+    assert a == pa.bootstrap_mean([-1, 0, 1], draws=300, seed=8)
+    assert a["mean_delta"] == 0
+    assert a["interval"][0] < 0 < a["interval"][1]
+    with pytest.raises(ValueError):
+        pa.bootstrap_mean([float("nan")])

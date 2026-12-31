@@ -3,6 +3,8 @@
 import math
 from statistics import mean
 
+import numpy as np
+
 
 def matched_cases(evaluation: dict) -> list[dict]:
     """Require complete, unique same-case pairs before doing paired statistics."""
@@ -125,3 +127,24 @@ def exact_paired_pvalue(gained: int, lost: int) -> float:
     # Integer binomial coefficients avoid overflow in intermediate float powers.
     numerator = 2 * sum(math.comb(n, k) for k in range(min(gained, lost) + 1))
     return min(1.0, numerator / (1 << n))
+
+
+def bootstrap_mean(values, *, draws: int = 2000, seed: int = 2027, confidence: float = 0.95) -> dict:
+    """Percentile CI for a paired mean delta; resample the paired differences."""
+    data = np.asarray(values, dtype=float)
+    if data.ndim != 1 or not len(data) or not np.isfinite(data).all():
+        raise ValueError("Expected nonempty finite one-dimensional paired differences")
+    if draws < 1 or seed < 0 or not 0 < confidence < 1:
+        raise ValueError("Invalid bootstrap settings")
+    rng = np.random.default_rng(seed)
+    estimates = np.empty(draws)
+    # Bound the temporary allocation regardless of the number of draws.
+    batch = max(1, min(256, 1_000_000 // len(data)))
+    for start in range(0, draws, batch):
+        count = min(batch, draws - start)
+        sampled = rng.integers(0, len(data), size=(count, len(data)))
+        estimates[start:start + count] = data[sampled].mean(axis=1)
+    tail = (1 - confidence) / 2
+    low, high = np.quantile(estimates, [tail, 1 - tail])
+    return {"mean_delta": float(data.mean()), "interval": [float(low), float(high)],
+            "count": len(data), "draws": draws, "seed": seed, "confidence": confidence}
