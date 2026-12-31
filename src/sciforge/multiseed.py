@@ -11,3 +11,13 @@ def seed_plan(start_seed: int, repetitions: int, eval_seed: int) -> list[dict]:
     if eval_seed in train_seeds:
         raise ValueError("Evaluation seed overlaps a train or validation seed")
     return plans
+
+
+def run_suite(*, start_seed: int, repetitions: int, eval_seed: int, **configuration) -> dict:
+    """Run independent training replicates using the same held-out task split."""
+    from .grpo_experiment import run_experiment
+
+    plans = seed_plan(start_seed, repetitions, eval_seed)
+    reports = [run_experiment(**plan, **configuration) for plan in plans]
+    return {"suite_version": 1, "seed_plan": plans, "reports": reports,
+            "shared_eval_seed": eval_seed}
