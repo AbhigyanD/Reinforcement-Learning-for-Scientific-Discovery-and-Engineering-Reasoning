@@ -117,3 +117,11 @@ def test_conductivity_strata(evaluation):
     assert groups[1]["upper_exclusive"] == 5
     with pytest.raises(ValueError):
         pa.stratify_conductivity([], (5, 2))
+
+
+def test_ablation_analysis(run_report):
+    result = pa.analyze_ablation(run_report, draws=50)
+    assert result["eval_seed"] == 20261230
+    assert set(result["arms"]) == set(run_report["arms"])
+    assert result["arms"]["onpolicy"]["recovery"]["count"] == 16
+    json.dumps(result, allow_nan=False)

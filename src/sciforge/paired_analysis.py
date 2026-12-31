@@ -1,7 +1,10 @@
 """Auditable paired evaluation analysis, independent of model-training dependencies."""
 
+import argparse
+import json
 import math
 from itertools import pairwise
+from pathlib import Path
 from statistics import mean
 
 import numpy as np
@@ -188,3 +191,38 @@ def stratify_conductivity(cases: list[dict], cutoffs=(2.0, 5.0, 8.0)) -> list[di
              "probe": paired_contingency(group, "success") if group else None,
              "recovery": paired_contingency(group, "conductivity_recovered") if group else None}
             for i, group in enumerate(bins)]
+
+
+def analyze_ablation(report: dict, *, draws: int = 2000, seed: int = 2027) -> dict:
+    """Analyze one run; uncertainty is conditional on that one trained policy pair."""
+    cases = audit_ablation(report)
+    settings = {"draws": draws, "seed": seed}
+    return {
+        "eval_seed": report["seeds"]["held_out"],
+        "scope": "case-level uncertainty conditional on a single training run",
+        "arms": {
+            name: {
+                "probe": binary_analysis(rows, "success", **settings),
+                "recovery": binary_analysis(rows, "conductivity_recovered", **settings),
+                "reward": error_analysis(rows, "reward", **settings),
+                "relative_error": error_analysis(rows, "relative_conductivity_error", **settings),
+                "conductivity_strata": stratify_conductivity(rows),
+            }
+            for name, rows in cases.items()
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", type=Path)
+    parser.add_argument("--draws", type=int, default=2000)
+    parser.add_argument("--seed", type=int, default=2027)
+    args = parser.parse_args()
+    report = json.loads(args.report.read_text())
+    print(json.dumps(analyze_ablation(report, draws=args.draws, seed=args.seed),
+                     indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
