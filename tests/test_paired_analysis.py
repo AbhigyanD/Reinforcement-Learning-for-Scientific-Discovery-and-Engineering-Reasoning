@@ -125,3 +125,18 @@ def test_ablation_analysis(run_report):
     assert set(result["arms"]) == set(run_report["arms"])
     assert result["arms"]["onpolicy"]["recovery"]["count"] == 16
     json.dumps(result, allow_nan=False)
+
+
+def test_audit_fingerprint(evaluation):
+    from sciforge.dataset_manifest import dataset_fingerprint
+
+    for case in evaluation["cases"]:
+        case["task"] = {"example": case["id"]}
+    rows = [{"id": c["id"], "task": c["task"],
+             "reference_conductivity": c["frozen"]["reference_conductivity"]}
+            for c in evaluation["cases"]]
+    evaluation["dataset_sha256"] = dataset_fingerprint(rows)
+    assert pa.matched_cases(evaluation)
+    evaluation["cases"][0]["task"]["example"] = -1
+    with pytest.raises(ValueError, match="fingerprint"):
+        pa.matched_cases(evaluation)

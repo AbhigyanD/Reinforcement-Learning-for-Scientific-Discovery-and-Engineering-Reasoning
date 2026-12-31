@@ -9,6 +9,8 @@ from statistics import mean
 
 import numpy as np
 
+from .dataset_manifest import dataset_fingerprint
+
 
 def matched_cases(evaluation: dict) -> list[dict]:
     """Require complete, unique same-case pairs before doing paired statistics."""
@@ -27,6 +29,11 @@ def matched_cases(evaluation: dict) -> list[dict]:
         reference = before["reference_conductivity"]
         if not math.isfinite(reference) or reference <= 0 or after["reference_conductivity"] != reference:
             raise ValueError("Mismatched or invalid reference conductivity")
+    if "dataset_sha256" in evaluation:
+        rows = [{"id": c["id"], "task": c["task"],
+                 "reference_conductivity": c["frozen"]["reference_conductivity"]} for c in cases]
+        if dataset_fingerprint(rows) != evaluation["dataset_sha256"]:
+            raise ValueError("Evaluation dataset fingerprint mismatch")
     return cases
 
 
@@ -97,7 +104,8 @@ def audit_ablation(report: dict) -> dict[str, list[dict]]:
     for name, arm in report["arms"].items():
         evaluation = arm["evaluation"]
         cases = audit_summary(evaluation)
-        current = (evaluation["eval_seed"], evaluation["count"], evaluation["decode"],
+        current = (evaluation["eval_seed"], evaluation.get("dataset_sha256"),
+                   evaluation["count"], evaluation["decode"],
                    evaluation["probe_tolerance"], evaluation["relative_conductivity_tolerance"],
                    [pair["frozen"] for pair in cases])
         if signature is not None and current != signature:
