@@ -58,3 +58,10 @@ def test_audit_budgets():
     audit = ms.audit_budgets({"reports": [report]})
     assert audit["all_rollouts_matched"]
     assert not audit["all_optimizer_steps_matched"]
+
+
+def test_multiseed_cli_requires_eval_seed(monkeypatch):
+    monkeypatch.setattr("sys.argv", ["multiseed"])
+    with pytest.raises(SystemExit) as error:
+        ms.main()
+    assert error.value.code == 2

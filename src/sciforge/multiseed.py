@@ -1,4 +1,6 @@
 """Repeated-training experimental protocol with one shared untouched evaluation split."""
+import argparse
+import json
 from statistics import mean, stdev
 
 
@@ -75,3 +77,21 @@ def audit_budgets(suite: dict) -> dict:
     return {"replicates": result,
             "all_rollouts_matched": bool(result) and all(r["rollouts_matched"] for r in result),
             "all_optimizer_steps_matched": bool(result) and all(r["optimizer_steps_matched"] for r in result)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name, default in (("start_seed", 100), ("repetitions", 3), ("sft_count", 32),
+                          ("validation_count", 8), ("sft_steps", 40), ("rl_steps", 4),
+                          ("group_size", 4), ("eval_count", 16)):
+        parser.add_argument("--" + name.replace("_", "-"), type=int, default=default)
+    parser.add_argument("--eval-seed", required=True, type=int)
+    parser.add_argument("--include-cases", action="store_true")
+    suite = run_suite(**vars(parser.parse_args()))
+    suite["summary"] = summarize_suite(suite)
+    suite["budget_audit"] = audit_budgets(suite)
+    print(json.dumps(suite, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
